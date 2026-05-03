@@ -188,6 +188,80 @@ export default function Compare() {
         </div>
       </section>
 
+      {/* When to choose */}
+      <section className="py-16 bg-secondary/20 border-b border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.div variants={fadeUp} className="text-center mb-10">
+              <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3">Decision guide</span>
+              <h2 className="font-serif text-3xl font-bold">When to choose each option</h2>
+            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                {
+                  label: "Forge Studio",
+                  highlight: true,
+                  when: [
+                    "You need a full product team, not just one skill",
+                    "You have a hard deadline or fundraising milestone",
+                    "You want a fixed price before committing a rupee",
+                    "Speed to market matters more than permanent headcount",
+                  ],
+                  caveat: "Not ideal if you need 10+ engineers embedded on-site long-term.",
+                },
+                {
+                  label: "In-House Team",
+                  highlight: false,
+                  when: [
+                    "Software is your core competitive advantage",
+                    "You're building the same product for 3+ years",
+                    "You have a strong technical co-founder who can hire and manage",
+                    "You can wait 6+ months before the first line of code is written",
+                  ],
+                  caveat: "Not ideal for MVPs, fixed-timeline launches, or budget-constrained builds.",
+                },
+                {
+                  label: "Freelancers",
+                  highlight: false,
+                  when: [
+                    "You need exactly one skill for a short, defined task",
+                    "You already have a strong PM to manage contractors",
+                    "Budget is very tight and scope is extremely narrow",
+                    "You can absorb the risk of single-person availability",
+                  ],
+                  caveat: "Not ideal for full products, hard deadlines, or multi-discipline work.",
+                },
+              ].map((opt) => (
+                <motion.div
+                  key={opt.label}
+                  variants={fadeUp}
+                  className={`p-6 rounded-2xl border ${opt.highlight ? "border-primary/30 bg-primary/5" : "border-border bg-card"}`}
+                >
+                  <div className="flex items-center gap-2 mb-5 flex-wrap">
+                    {opt.highlight && (
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full">
+                        Recommended
+                      </span>
+                    )}
+                    <h3 className="font-serif font-bold text-lg">{opt.label}</h3>
+                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Good fit when…</p>
+                  <ul className="space-y-2.5 mb-5">
+                    {opt.when.map((w) => (
+                      <li key={w} className="flex items-start gap-2 text-sm">
+                        <Check size={13} className="mt-0.5 shrink-0 text-foreground/60" />
+                        <span className="text-muted-foreground leading-snug">{w}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-[11px] text-muted-foreground/50 italic border-t border-border pt-4">{opt.caveat}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Cost Breakdown */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

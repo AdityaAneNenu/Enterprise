@@ -16,6 +16,7 @@ const services = [
     priceFrom: "From ₹6.5L",
     desc: "We build web applications that scale from day one. Our engineering team uses modern frameworks and battle-tested patterns to deliver software you won't need to rewrite in two years.",
     features: ["React, Next.js, TypeScript", "API design and integration", "Performance optimization", "Accessible, semantic markup", "SEO best practices"],
+    idealFor: ["Post-seed SaaS founders moving fast", "B2B platforms replacing legacy software", "E-commerce businesses scaling beyond Shopify"],
   },
   {
     icon: TbDeviceMobile,
@@ -24,6 +25,7 @@ const services = [
     priceFrom: "From ₹12.5L",
     desc: "From iOS and Android to React Native and Expo, we build mobile apps that feel at home on every device. We care about performance, gestures, and the small details that make apps delightful.",
     features: ["iOS & Android native", "React Native / Expo", "Push notifications", "Offline-first architecture", "App Store submissions"],
+    idealFor: ["Consumer products where UX is the differentiator", "Field teams needing offline-capable tools", "Marketplace businesses with mobile-first users"],
   },
   {
     icon: TbPalette,
@@ -32,6 +34,7 @@ const services = [
     priceFrom: "From ₹4L",
     desc: "Great design is invisible. We create interfaces that guide users naturally toward their goals, backed by research and refined through iteration. Every pixel is intentional.",
     features: ["User research & interviews", "Wireframing & prototyping", "Design systems", "Usability testing", "Handoff-ready Figma files"],
+    idealFor: ["Companies with engineers but no design team", "Products with high churn or low activation rates", "Rebrand and design system consolidation projects"],
   },
   {
     icon: TbCloud,
@@ -40,6 +43,7 @@ const services = [
     priceFrom: "From ₹2.5L / mo",
     desc: "Reliable, observable, and easy to manage. We set up cloud infrastructure, CI/CD pipelines, and monitoring that give you confidence every time you ship.",
     features: ["AWS, GCP, Vercel, Railway", "CI/CD pipelines", "Docker & containerization", "Monitoring & alerting", "Cost optimization"],
+    idealFor: ["Scale-ups hitting infrastructure ceilings", "Teams still deploying manually to production", "Cloud cost reduction and architecture audits"],
   },
   {
     icon: TbChartBar,
@@ -48,6 +52,7 @@ const services = [
     priceFrom: "From ₹8L",
     desc: "We design and build data pipelines, custom dashboards, and reporting systems that surface the metrics that matter. No more export-to-spreadsheet workflows.",
     features: ["Custom dashboards", "ETL pipelines", "PostgreSQL, BigQuery", "Real-time analytics", "Business intelligence integrations"],
+    idealFor: ["Operations-heavy businesses drowning in spreadsheets", "Series A+ companies building internal analytics", "Teams making decisions on stale or incomplete data"],
   },
   {
     icon: TbShieldCheck,
@@ -56,6 +61,7 @@ const services = [
     priceFrom: "Add-on from ₹1.6L",
     desc: "Bugs in production are expensive. Our QA process — automated testing, code reviews, and security audits — catches issues before they reach your users.",
     features: ["Automated test suites", "End-to-end testing", "Security audits", "Performance profiling", "Accessibility reviews"],
+    idealFor: ["Companies preparing for enterprise or government sales", "Regulated industries (BFSI, healthtech, edtech)", "Products going live after a major rebuild"],
   },
 ];
 
@@ -146,16 +152,29 @@ export default function Services() {
                       </Link>
                     </div>
                   </div>
-                  <div className="md:w-1/2">
-                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">What's included</h4>
-                    <ul className="space-y-3">
-                      {s.features.map((f) => (
-                        <li key={f} className="flex items-center gap-3 text-sm">
-                          <TbCircleCheck size={16} className="text-foreground" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="md:w-1/2 space-y-6">
+                    <div>
+                      <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">What's included</h4>
+                      <ul className="space-y-3">
+                        {s.features.map((f) => (
+                          <li key={f} className="flex items-center gap-3 text-sm">
+                            <TbCircleCheck size={16} className="text-foreground" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="pt-4 border-t border-border">
+                      <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Ideal for</h4>
+                      <ul className="space-y-2">
+                        {s.idealFor.map((f) => (
+                          <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                            <span className="mt-1.5 w-1 h-1 rounded-full bg-muted-foreground/50 shrink-0" />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </motion.div>

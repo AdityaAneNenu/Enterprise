@@ -574,6 +574,44 @@ export default function ROICalculator() {
         </div>
       </section>
 
+      {/* CTA */}
+      <section className="py-20 bg-secondary/20 border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.span variants={fadeUp} className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-4">
+              Ready to go further?
+            </motion.span>
+            <motion.h2 variants={fadeUp} className="font-serif text-3xl md:text-4xl font-bold mb-4">
+              Get a real number, not an estimate
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground mb-8 max-w-md mx-auto leading-relaxed">
+              These benchmarks give you a directional answer. Book a free 30-minute call and we'll model your exact scenario — actual headcount, real task volumes, your industry.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/20"
+                >
+                  Book a free ROI call
+                  <ArrowRight size={16} />
+                </motion.button>
+              </Link>
+              <Link href="/pricing">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-8 py-3.5 rounded-xl border border-border font-semibold hover:bg-secondary transition-colors"
+                >
+                  View our pricing
+                </motion.button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

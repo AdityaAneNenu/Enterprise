@@ -704,6 +704,41 @@ export default function Availability() {
         </div>
       </section>
 
+      {/* Can't find a slot */}
+      <section className="py-16 bg-secondary/20 border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.h2 variants={fadeUp} className="font-serif text-2xl font-bold mb-3">
+              Can't find a slot that works?
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground mb-7 max-w-md mx-auto text-sm leading-relaxed">
+              We're flexible. Drop us a message with your timezone and preferred times — we'll find something that fits, including early mornings and after-hours for different time zones.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
+                >
+                  Send us your availability
+                  <ArrowRight size={15} />
+                </motion.button>
+              </Link>
+              <a href="mailto:hello@forgestudio.io">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl border border-border font-semibold text-sm hover:bg-secondary transition-colors"
+                >
+                  hello@forgestudio.io
+                </motion.button>
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       <Footer />
 
       {/* Slot booking panel */}

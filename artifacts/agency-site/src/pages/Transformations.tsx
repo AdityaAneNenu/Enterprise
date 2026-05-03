@@ -483,7 +483,7 @@ function MetricCard({ label, before, after, change, positive }: { label: string;
         <ChevronRight size={12} className="text-muted-foreground/40 flex-shrink-0" />
         <span className="text-sm font-bold text-foreground">{after}</span>
       </div>
-      <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${positive ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"}`}>
+      <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${positive ? "bg-foreground/10 text-foreground" : "bg-muted-foreground/15 text-muted-foreground"}`}>
         {positive ? "▲" : "▼"} {change}
       </div>
     </div>
@@ -502,7 +502,7 @@ interface Transformation {
 
 const transformations: Transformation[] = [
   {
-    id: "dashboard", title: "Analytics Dashboard", category: "Web App", categoryColor: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+    id: "dashboard", title: "Analytics Dashboard", category: "Web App", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "A legacy management portal rebuilt from scratch. Dense tables and grey corporate UI replaced with a dark-mode dashboard that surfaces insights at a glance.",
     problem: "Users spent 4+ hours per day hunting through nested menus and raw tables to answer basic questions.",
     solution: "Rebuilt with a data-first hierarchy — the most important metric is always visible without a single click.",
@@ -515,7 +515,7 @@ const transformations: Transformation[] = [
     before: <DashboardBefore />, after: <DashboardAfter />,
   },
   {
-    id: "landing", title: "SaaS Landing Page", category: "Marketing Site", categoryColor: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+    id: "landing", title: "SaaS Landing Page", category: "Marketing Site", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "A wall-of-text product page transformed into a conversion-optimised landing with a compelling hero, social proof, and a clear path to sign-up.",
     problem: "Dense paragraphs and a generic hero meant most visitors left before understanding what the product actually did.",
     solution: "Rewritten with a single sharp value prop, social proof above the fold, and one primary CTA that eliminates decision fatigue.",
@@ -528,7 +528,7 @@ const transformations: Transformation[] = [
     before: <LandingBefore />, after: <LandingAfter />,
   },
   {
-    id: "ecommerce", title: "E-Commerce Product Page", category: "E-Commerce", categoryColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    id: "ecommerce", title: "E-Commerce Product Page", category: "E-Commerce", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "A cluttered product listing with too many competing elements rebuilt around a single visual focal point. Every detail drives toward one action.",
     problem: "Seven competing CTAs, a below-the-fold product image, and distracting category navigation killed purchase intent instantly.",
     solution: "Product image leads, a single prominent CTA owns the page, and all surrounding content reinforces the purchase — not distract from it.",
@@ -554,7 +554,7 @@ const transformations: Transformation[] = [
     before: <MobileAppBefore />, after: <MobileAppAfter />,
   },
   {
-    id: "fintech", title: "FinTech Portfolio Tracker", category: "FinTech", categoryColor: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+    id: "fintech", title: "FinTech Portfolio Tracker", category: "FinTech", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "A raw trading terminal that overwhelmed retail investors with data rebuilt into a clear, beautiful portfolio dashboard that drives confident decisions.",
     problem: "The terminal displayed every available data point simultaneously. New users gave up in under 2 minutes; even experienced users struggled to find their own P&L.",
     solution: "Portfolio value leads. Individual holdings use visual allocation bars. Only actionable data is shown — everything else is one tap away.",
@@ -567,7 +567,7 @@ const transformations: Transformation[] = [
     before: <FinTechBefore />, after: <FinTechAfter />,
   },
   {
-    id: "hr", title: "HR Onboarding Portal", category: "HR & Ops", categoryColor: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+    id: "hr", title: "HR Onboarding Portal", category: "HR & Ops", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "A form-heavy HR portal rebuilt as a guided, step-by-step onboarding experience that new hires actually complete — fully, and on time.",
     problem: "59% of new hires arrived on day one with incomplete paperwork. The portal's 7-section form offered no guidance, no progress, and no incentive to finish.",
     solution: "Redesigned as a progress-driven journey with clear steps, visual progress, and instant feedback. HR follow-up calls dropped to near zero.",

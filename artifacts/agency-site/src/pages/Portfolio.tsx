@@ -99,6 +99,32 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* Stats strip */}
+      <section className="py-10 bg-secondary/20 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 text-center"
+          >
+            {[
+              { value: "12+", label: "Projects shipped" },
+              { value: "8", label: "Industries served" },
+              { value: "100%", label: "On-time delivery" },
+              { value: "₹350Cr+", label: "Raised by our clients" },
+              { value: "94%", label: "Client referral rate" },
+            ].map((s) => (
+              <motion.div key={s.label} variants={fadeUp} className="flex flex-col items-center gap-1">
+                <span className="font-serif text-3xl font-bold">{s.value}</span>
+                <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium">{s.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* Filter */}
       <section className="py-10 sticky top-[104px] z-40 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
