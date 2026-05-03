@@ -25,7 +25,7 @@ export const authors: Record<string, Author> = {
     name: "Sunayana Yakkala",
     role: "Co-founder & CEO",
     initials: "SY",
-    color: "bg-purple-500",
+    color: "bg-zinc-600",
     bio: "Sunayana leads Forge Studio's strategy and client partnerships. She's spent over a decade helping companies translate complex ideas into software that scales. She writes about product thinking, agency operations, and building client relationships that last.",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
@@ -34,7 +34,7 @@ export const authors: Record<string, Author> = {
     name: "Duggi Venkata Siva Lalitaaditya",
     role: "Co-founder & CTO",
     initials: "DL",
-    color: "bg-blue-500",
+    color: "bg-zinc-500",
     bio: "Duggi architects the technical backbone of every product Forge Studio ships. With deep expertise in distributed systems and cloud platforms, he writes about engineering culture, system design, and the tradeoffs that define great software.",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
@@ -43,7 +43,7 @@ export const authors: Record<string, Author> = {
     name: "Rohiith Krishnan R",
     role: "Co-founder & Head of Engineering",
     initials: "RK",
-    color: "bg-amber-500",
+    color: "bg-zinc-400",
     bio: "Rohiith leads the engineering team and obsesses over code quality, delivery speed, and developer experience. He writes about software craftsmanship, team building, and the practical realities of shipping production-grade software.",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
@@ -52,7 +52,7 @@ export const authors: Record<string, Author> = {
     name: "Ganesh Siddhartha Duppala",
     role: "Co-founder & Head of Design",
     initials: "GD",
-    color: "bg-emerald-500",
+    color: "bg-zinc-700",
     bio: "Ganesh drives the design direction at Forge Studio, creating interfaces grounded in user research and systems thinking. He writes about design systems, accessibility, and the craft of making complex software feel simple.",
     twitter: "https://twitter.com",
     linkedin: "https://linkedin.com",
@@ -68,7 +68,7 @@ export const articles: Article[] = [
     tags: ["Product Strategy", "SaaS", "Custom Software"],
     publishedAt: "April 28, 2026",
     author: authors.sunayana,
-    coverGradient: "from-purple-700 via-indigo-700 to-blue-800",
+    coverGradient: "from-zinc-700 via-zinc-600 to-zinc-800",
     content: `
 ## The default trap
 
@@ -122,7 +122,7 @@ There's no universal answer. But teams that ask the question carefully — rathe
     tags: ["React", "Performance", "Frontend"],
     publishedAt: "April 14, 2026",
     author: authors.rohiith,
-    coverGradient: "from-blue-700 via-cyan-700 to-teal-800",
+    coverGradient: "from-zinc-600 via-zinc-500 to-zinc-700",
     content: `
 ## Why most React performance advice misses the point
 
@@ -173,7 +173,7 @@ Performance optimization is a product decision. A fast app feels more trustworth
     tags: ["Design Systems", "Figma", "CSS", "Process"],
     publishedAt: "March 31, 2026",
     author: authors.ganesh,
-    coverGradient: "from-emerald-700 via-teal-700 to-cyan-800",
+    coverGradient: "from-zinc-500 via-zinc-600 to-zinc-700",
     content: `
 ## Why we start with the system, not the screens
 
@@ -216,7 +216,7 @@ The design system pays back that investment within the first sprint. After that,
     tags: ["API Design", "Backend", "Engineering"],
     publishedAt: "March 18, 2026",
     author: authors.duggi,
-    coverGradient: "from-orange-700 via-red-700 to-rose-800",
+    coverGradient: "from-zinc-700 via-zinc-800 to-zinc-900",
     content: `
 ## APIs are interfaces, not implementations
 
@@ -267,7 +267,7 @@ Every principle above is an expression of a single idea: an API is a product. It
     tags: ["Client Communication", "Project Management", "Process"],
     publishedAt: "March 5, 2026",
     author: authors.sunayana,
-    coverGradient: "from-violet-700 via-purple-700 to-fuchsia-800",
+    coverGradient: "from-zinc-600 via-zinc-700 to-zinc-800",
     content: `
 ## The root cause of most project failures
 

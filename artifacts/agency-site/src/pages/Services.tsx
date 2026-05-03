@@ -13,6 +13,7 @@ const services = [
     icon: TbCode,
     title: "Web Development",
     tagline: "Modern, fast, and maintainable",
+    priceFrom: "From ₹6.5L",
     desc: "We build web applications that scale from day one. Our engineering team uses modern frameworks and battle-tested patterns to deliver software you won't need to rewrite in two years.",
     features: ["React, Next.js, TypeScript", "API design and integration", "Performance optimization", "Accessible, semantic markup", "SEO best practices"],
   },
@@ -20,6 +21,7 @@ const services = [
     icon: TbDeviceMobile,
     title: "Mobile Apps",
     tagline: "Native experiences, cross-platform reach",
+    priceFrom: "From ₹12.5L",
     desc: "From iOS and Android to React Native and Expo, we build mobile apps that feel at home on every device. We care about performance, gestures, and the small details that make apps delightful.",
     features: ["iOS & Android native", "React Native / Expo", "Push notifications", "Offline-first architecture", "App Store submissions"],
   },
@@ -27,6 +29,7 @@ const services = [
     icon: TbPalette,
     title: "UI/UX Design",
     tagline: "Design that solves real problems",
+    priceFrom: "From ₹4L",
     desc: "Great design is invisible. We create interfaces that guide users naturally toward their goals, backed by research and refined through iteration. Every pixel is intentional.",
     features: ["User research & interviews", "Wireframing & prototyping", "Design systems", "Usability testing", "Handoff-ready Figma files"],
   },
@@ -34,6 +37,7 @@ const services = [
     icon: TbCloud,
     title: "Cloud & DevOps",
     tagline: "Infrastructure that lets you sleep",
+    priceFrom: "From ₹2.5L / mo",
     desc: "Reliable, observable, and easy to manage. We set up cloud infrastructure, CI/CD pipelines, and monitoring that give you confidence every time you ship.",
     features: ["AWS, GCP, Vercel, Railway", "CI/CD pipelines", "Docker & containerization", "Monitoring & alerting", "Cost optimization"],
   },
@@ -41,6 +45,7 @@ const services = [
     icon: TbChartBar,
     title: "Data & Analytics",
     tagline: "From raw data to clear decisions",
+    priceFrom: "From ₹8L",
     desc: "We design and build data pipelines, custom dashboards, and reporting systems that surface the metrics that matter. No more export-to-spreadsheet workflows.",
     features: ["Custom dashboards", "ETL pipelines", "PostgreSQL, BigQuery", "Real-time analytics", "Business intelligence integrations"],
   },
@@ -48,6 +53,7 @@ const services = [
     icon: TbShieldCheck,
     title: "Security & QA",
     tagline: "Ship with confidence",
+    priceFrom: "Add-on from ₹1.6L",
     desc: "Bugs in production are expensive. Our QA process — automated testing, code reviews, and security audits — catches issues before they reach your users.",
     features: ["Automated test suites", "End-to-end testing", "Security audits", "Performance profiling", "Accessibility reviews"],
   },
@@ -128,7 +134,17 @@ export default function Services() {
                     </motion.div>
                     <p className="text-xs font-semibold uppercase tracking-widest mb-2 text-muted-foreground">{s.tagline}</p>
                     <h2 className="font-serif text-2xl font-bold mb-4">{s.title}</h2>
-                    <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
+                    <p className="text-muted-foreground leading-relaxed mb-5">{s.desc}</p>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="px-3 py-1 rounded-lg bg-secondary border border-border text-xs font-semibold text-muted-foreground">
+                        {s.priceFrom}
+                      </span>
+                      <Link href="/pricing">
+                        <span className="text-xs font-semibold text-primary hover:underline cursor-pointer flex items-center gap-1">
+                          See full pricing <ArrowRight size={11} />
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                   <div className="md:w-1/2">
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">What's included</h4>

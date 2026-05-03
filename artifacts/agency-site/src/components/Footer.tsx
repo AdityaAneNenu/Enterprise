@@ -16,6 +16,7 @@ const sitemap = [
   {
     title: "Tools",
     links: [
+      { label: "Pricing", href: "/pricing" },
       { label: "Our Process", href: "/process" },
       { label: "ROI Calculator", href: "/roi-calculator" },
       { label: "Compare Us", href: "/compare" },
@@ -73,7 +74,7 @@ export default function Footer() {
             </p>
 
             {/* Contact info */}
-            <ul className="space-y-2.5 mb-7">
+            <ul className="space-y-2.5 mb-6">
               {contact.map(({ icon: Icon, value, href }) => (
                 <li key={value}>
                   <a
@@ -86,6 +87,36 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+
+            {/* Newsletter */}
+            <div className="mb-5">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-2.5">Newsletter</p>
+              <div className="flex gap-1.5">
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border bg-secondary text-xs placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
+                />
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-3 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold flex-shrink-0"
+                >
+                  →
+                </motion.button>
+              </div>
+              <p className="text-[10px] text-muted-foreground/50 mt-1.5">2–4 articles a month. No spam.</p>
+            </div>
+
+            {/* Trust badges */}
+            <div className="flex items-center gap-2 flex-wrap mb-4">
+              <span className="px-2.5 py-1 rounded-lg bg-secondary text-[10px] font-semibold text-muted-foreground border border-border">
+                ★ 4.9 on Clutch
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-secondary text-[10px] font-semibold text-muted-foreground border border-border">
+                G2 Top 10 Agency
+              </span>
+            </div>
 
             {/* Socials */}
             <div className="flex items-center gap-2">

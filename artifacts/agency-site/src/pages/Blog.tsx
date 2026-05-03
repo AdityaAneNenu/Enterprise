@@ -1,13 +1,77 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Mail } from "lucide-react";
 import Footer from "@/components/Footer";
 import { articles, getReadTime } from "@/data/articles";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 import { fadeUp, stagger } from "@/lib/motion";
+
+function NewsletterCapture() {
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) setDone(true);
+  };
+
+  return (
+    <section className="py-20 bg-secondary/30">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+          <motion.div variants={fadeUp} className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
+            <Mail size={20} className="text-primary" />
+          </motion.div>
+          <motion.span variants={fadeUp} className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+            Stay in the loop
+          </motion.span>
+          <motion.h2 variants={fadeUp} className="font-serif text-3xl font-bold mb-4">
+            New articles, straight to your inbox
+          </motion.h2>
+          <motion.p variants={fadeUp} className="text-muted-foreground mb-8 max-w-md mx-auto">
+            We publish 2–4 times a month. No newsletters, no roundups — just articles worth your time on engineering, design, and building products.
+          </motion.p>
+          <motion.div variants={fadeUp}>
+            {done ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-semibold text-sm"
+              >
+                <span className="text-lg">✓</span>
+                You're on the list — we'll be in touch.
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-sm mx-auto">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  className="flex-1 px-4 py-3 rounded-xl border border-border bg-card text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50 transition-colors"
+                />
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm whitespace-nowrap"
+                >
+                  Subscribe
+                  <ArrowRight size={14} />
+                </motion.button>
+              </form>
+            )}
+            <p className="text-[11px] text-muted-foreground/60 mt-3">No spam. Unsubscribe any time.</p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
 
 const allCategories = ["All", ...Array.from(new Set(articles.map((a) => a.category)))];
 
@@ -191,6 +255,7 @@ export default function Blog() {
         </div>
       </section>
 
+      <NewsletterCapture />
       <Footer />
     </div>
   );

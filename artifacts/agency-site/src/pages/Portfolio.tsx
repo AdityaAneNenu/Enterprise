@@ -15,7 +15,7 @@ const projects = [
     category: "Web App",
     desc: "A patient management platform serving 200+ clinics across 12 states. Reduced admin time by 40% with smart scheduling and automated billing.",
     tech: ["React", "Node.js", "PostgreSQL", "AWS"],
-    gradient: "from-blue-600 to-indigo-800",
+    gradient: "from-zinc-600 to-zinc-800",
     stats: [{ label: "Clinics", value: "200+" }, { label: "Time saved", value: "40%" }],
   },
   {
@@ -23,7 +23,7 @@ const projects = [
     category: "FinTech",
     desc: "Real-time trading dashboard with sub-100ms data updates, portfolio analytics, and risk alerts. Used by 5,000+ active traders daily.",
     tech: ["Next.js", "TypeScript", "WebSockets", "Redis"],
-    gradient: "from-emerald-600 to-teal-800",
+    gradient: "from-zinc-500 to-zinc-700",
     stats: [{ label: "Daily users", value: "5,000+" }, { label: "Latency", value: "<100ms" }],
   },
   {
@@ -31,7 +31,7 @@ const projects = [
     category: "SaaS",
     desc: "Content creator monetization platform with memberships, digital downloads, and live streaming. Grew to 50k+ creators in 18 months.",
     tech: ["React", "GraphQL", "Stripe", "Cloudflare"],
-    gradient: "from-purple-600 to-pink-800",
+    gradient: "from-zinc-700 to-zinc-950",
     stats: [{ label: "Creators", value: "50k+" }, { label: "Growth", value: "18mo" }],
   },
   {
@@ -47,7 +47,7 @@ const projects = [
     category: "E-commerce",
     desc: "Premium e-commerce platform for artisan food brands. Custom storefront builder with inventory management and multi-vendor support.",
     tech: ["Next.js", "Shopify API", "Tailwind", "Vercel"],
-    gradient: "from-rose-600 to-pink-800",
+    gradient: "from-zinc-600 to-zinc-900",
     stats: [{ label: "Vendors", value: "120+" }, { label: "GMV", value: "₹17Cr+" }],
   },
   {
@@ -55,7 +55,7 @@ const projects = [
     category: "SaaS",
     desc: "Customer support platform with AI-assisted ticket routing and real-time collaboration. Cut average resolution time by 35% for enterprise clients.",
     tech: ["React", "Node.js", "OpenAI", "PostgreSQL"],
-    gradient: "from-slate-600 to-gray-800",
+    gradient: "from-zinc-800 to-zinc-950",
     stats: [{ label: "Resolution", value: "-35%" }, { label: "Enterprises", value: "12" }],
   },
 ];
