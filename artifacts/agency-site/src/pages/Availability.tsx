@@ -168,7 +168,7 @@ function isPast(monday: Date, dayOffset: number): boolean {
 
 const STATUS_CONFIG: Record<SlotStatus, { bg: string; text: string; label: string; clickable: boolean }> = {
   available: {
-    bg: "bg-foreground/60/15 hover:bg-foreground/60/30 border border-emerald-500/30 hover:border-emerald-500/60 cursor-pointer",
+    bg: "bg-foreground/10 hover:bg-foreground/15 border border-zinc-500/30 hover:border-zinc-400/50 cursor-pointer",
     text: "text-foreground/80",
     label: "Available",
     clickable: true,
@@ -244,7 +244,7 @@ function BookingPanel({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 340, damping: 28 }}
-      className="fixed bottom-4 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-[#141420] border border-emerald-500/30 shadow-2xl shadow-emerald-500/10 p-6"
+      className="fixed bottom-4 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-card border border-zinc-500/30 shadow-2xl shadow-zinc-900/50 p-6"
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-2">
@@ -256,7 +256,7 @@ function BookingPanel({
         </button>
       </div>
 
-      <div className="rounded-xl bg-foreground/60/10 border border-emerald-500/20 p-4 mb-4">
+      <div className="rounded-xl bg-secondary/50 border border-zinc-500/20 p-4 mb-4">
         <p className="text-xs text-foreground/80/70 mb-1">Discovery call</p>
         <p className="font-semibold text-sm mb-0.5">{dateStr}</p>
         <p className="text-sm text-muted-foreground">
@@ -274,7 +274,7 @@ function BookingPanel({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           onClick={onClose}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-foreground/60 text-black font-bold text-sm shadow-lg shadow-emerald-500/25"
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-lg shadow-zinc-900/40"
         >
           Request this slot
           <ArrowRight size={14} />
@@ -342,7 +342,7 @@ export default function Availability() {
       {/* ── Hero ── */}
       <section className="pt-32 pb-10 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-foreground/60/5 blur-[100px] rounded-full" />
+          <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-foreground/5 blur-[100px] rounded-full" />
           <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-primary/5 blur-[120px] rounded-full" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -361,7 +361,7 @@ export default function Availability() {
 
             {/* Live indicator */}
             <motion.div variants={fadeUp} className="flex items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-foreground/60/10 border border-emerald-500/20">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-secondary/50 border border-zinc-500/20">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/60 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground/80" />
@@ -426,7 +426,7 @@ export default function Availability() {
                   {/* Legend */}
                   <div className="hidden sm:flex items-center gap-3 text-[10px] text-muted-foreground">
                     <div className="flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-sm bg-foreground/60/30 border border-emerald-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-foreground/15 border border-zinc-400/50" />
                       Available
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -514,7 +514,7 @@ export default function Availability() {
                               className={`
                                 w-full h-6 rounded-md text-[9px] font-semibold flex items-center justify-center transition-all
                                 ${cfg.bg}
-                                ${isSelected ? "ring-2 ring-emerald-400 ring-offset-1 ring-offset-card !bg-foreground/60/25" : ""}
+                                ${isSelected ? "ring-2 ring-foreground/60 ring-offset-1 ring-offset-card !bg-foreground/20" : ""}
                                 ${slot.status === "available" && !pastDay ? "data-cursor-link" : ""}
                               `}
                               data-cursor={cfg.clickable && !pastDay ? "link" : undefined}
@@ -537,7 +537,7 @@ export default function Availability() {
 
               {/* Mobile legend */}
               <div className="flex sm:hidden items-center gap-4 mt-3 text-[10px] text-muted-foreground">
-                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-foreground/60/30 border border-emerald-500/50" />Available</div>
+                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-foreground/15 border border-zinc-400/50" />Available</div>
                 <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-zinc-500/20 border border-zinc-500/30" />Tentative</div>
                 <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-white/5 border border-white/10" />Booked</div>
               </div>
@@ -607,7 +607,7 @@ export default function Availability() {
                         <span className="text-xs font-semibold text-white/20 bg-white/5 px-2 py-0.5 rounded-full">Full</span>
                       ) : (
                         <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                          i === 1 ? "bg-zinc-500/20 text-zinc-400" : "bg-foreground/60/15 text-foreground/80"
+                          i === 1 ? "bg-zinc-500/20 text-zinc-400" : "bg-foreground/10 text-foreground/80"
                         }`}>
                           {m.slots} {m.slots === 1 ? "slot" : "slots"}
                         </span>

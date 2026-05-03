@@ -164,7 +164,7 @@ const categories: FAQCategory[] = [
     id: "working",
     label: "Working Together",
     icon: Users,
-    color: "text-teal-500 bg-teal-500/10",
+    color: "text-zinc-400 bg-zinc-500/10",
     items: [
       {
         q: "How do I know if Forge Studio is the right fit?",
