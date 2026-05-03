@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight, ChevronRight, Star } from "lucide-react";
+import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ArrowRight, ChevronRight, Star, X } from "lucide-react";
 import { TbCode, TbDeviceMobile, TbPalette, TbCloud, TbChartBar, TbShieldCheck, TbStack, TbHelp } from "react-icons/tb";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
@@ -100,6 +100,53 @@ const team = [
 ];
 
 
+const clientLogos = [
+  "HealthFlow", "TradeSpark", "NomadCard", "LogiTrack", "CreatorHub",
+  "Mintify", "Stackr", "Zenloop", "Paragon AI", "Buildwise",
+];
+
+const pressFeatures = [
+  { name: "YourStory", note: "Top 25 Tech Studios" },
+  { name: "Inc42", note: "Agencies to Watch" },
+  { name: "Economic Times", note: "Startups to Watch" },
+  { name: "Product Hunt", note: "#1 of the Day" },
+  { name: "The Ken", note: "B2B Deep Dive" },
+];
+
+const writtenTestimonials = [
+  {
+    quote: "We were 3 weeks from running out of runway. Forge shipped our MVP in 6 weeks. We closed our seed round on the back of it.",
+    name: "Arjun Mehta",
+    role: "Founder",
+    company: "Mintify",
+    initials: "AM",
+    color: "bg-zinc-600",
+  },
+  {
+    quote: "Most agencies say yes to everything. Forge said no twice in our first call. That's when I knew they were the right partner.",
+    name: "Priya Shankar",
+    role: "Chief Product Officer",
+    company: "Zenloop",
+    initials: "PS",
+    color: "bg-zinc-500",
+  },
+  {
+    quote: "They built a data pipeline that replaced 4 full-time analysts. The ROI paid for the engagement in 11 weeks.",
+    name: "Vikram Nair",
+    role: "COO",
+    company: "LogiTrack",
+    initials: "VN",
+    color: "bg-zinc-700",
+  },
+];
+
+const ctaGuarantees = [
+  "Free discovery call",
+  "No commitment required",
+  "Honest fit assessment",
+  "Reply within 24 hrs",
+];
+
 const marqueeItems = ["Strategy", "Design", "Development", "Mobile Apps", "Branding", "Analytics", "SEO", "E-Commerce"];
 
 function MarqueeStrip() {
@@ -118,6 +165,87 @@ function MarqueeStrip() {
   );
 }
 
+
+function ClientLogosStrip() {
+  return (
+    <section className="py-10 border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/40 mb-7">Trusted by product teams at</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {clientLogos.map((name) => (
+              <span
+                key={name}
+                className="font-serif font-bold text-sm md:text-base text-muted-foreground/25 hover:text-muted-foreground/55 transition-colors duration-300 tracking-tight select-none"
+              >
+                {name}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function StickyScrollCTA() {
+  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (dismissed) return;
+      const pct = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+      setVisible(pct > 0.35);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [dismissed]);
+
+  if (dismissed) return null;
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          initial={{ y: 90, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 90, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 px-5 py-3 rounded-2xl bg-foreground text-background shadow-2xl border border-foreground/10 whitespace-nowrap"
+        >
+          <motion.span
+            animate={{ opacity: [1, 0.25, 1] }}
+            transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+            className="w-2 h-2 rounded-full bg-background/50 flex-shrink-0"
+          />
+          <span className="text-sm font-semibold">Only 2 project slots left this quarter</span>
+          <span className="w-px h-4 bg-background/20 flex-shrink-0" />
+          <Link href="/contact">
+            <motion.span
+              whileHover={{ x: 2 }}
+              className="text-sm font-bold text-background/70 hover:text-background flex items-center gap-1 transition-colors cursor-pointer"
+            >
+              Claim yours <ArrowRight size={13} />
+            </motion.span>
+          </Link>
+          <button
+            onClick={() => setDismissed(true)}
+            className="ml-1 p-0.5 rounded text-background/30 hover:text-background/70 transition-colors flex-shrink-0"
+            aria-label="Dismiss"
+          >
+            <X size={13} />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 
 function SpotlightCard({
   children,
@@ -339,6 +467,9 @@ export default function Home() {
       {/* Marquee ticker */}
       <MarqueeStrip />
 
+      {/* Client logos trust strip */}
+      <ClientLogosStrip />
+
       {/* Services */}
       <section className="py-24 relative overflow-hidden" style={{ backgroundColor: "hsl(var(--secondary) / 0.25)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -423,6 +554,30 @@ export default function Home() {
                 </motion.button>
               </Link>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Press / "As featured in" */}
+      <section className="py-9 border-b border-border" style={{ backgroundColor: "hsl(var(--secondary) / 0.15)" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col sm:flex-row items-center gap-5 sm:gap-10"
+          >
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/35 whitespace-nowrap flex-shrink-0">As featured in</p>
+            <div className="w-px h-6 bg-border hidden sm:block flex-shrink-0" />
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-7">
+              {pressFeatures.map((item) => (
+                <div key={item.name} className="flex flex-col items-center sm:items-start gap-0.5">
+                  <span className="font-serif font-bold text-sm text-muted-foreground/30 hover:text-muted-foreground/60 transition-colors tracking-tight">{item.name}</span>
+                  <span className="text-[9px] text-muted-foreground/25 uppercase tracking-wider">{item.note}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -810,6 +965,38 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Written Testimonials */}
+      <section className="py-20 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.p variants={fadeUp} className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/50 mb-10">What our clients say</motion.p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {writtenTestimonials.map((t) => (
+                <motion.div
+                  key={t.name}
+                  variants={fadeUp}
+                  className="p-7 rounded-2xl bg-card border border-border flex flex-col gap-5 hover:border-foreground/20 hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, si) => <Star key={si} size={12} className="text-primary fill-primary" />)}
+                  </div>
+                  <p className="text-sm leading-relaxed text-foreground/90 italic flex-1">"{t.quote}"</p>
+                  <div className="flex items-center gap-3 pt-4 border-t border-border">
+                    <div className={`w-9 h-9 rounded-full ${t.color} flex items-center justify-center text-white text-xs font-bold flex-shrink-0`}>
+                      {t.initials}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold">{t.name}</p>
+                      <p className="text-xs text-muted-foreground">{t.role} · {t.company}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Contact CTA */}
       <section className="py-24 bg-secondary/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -828,19 +1015,35 @@ export default function Home() {
                 great?
               </span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground text-lg mb-10 max-w-xl mx-auto">
+            <motion.p variants={fadeUp} className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
               Tell us about your project. We'll come back within 24 hours with an honest assessment and a clear path forward.
             </motion.p>
+
+            {/* Risk reversal */}
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-5 mb-10">
+              {ctaGuarantees.map((item) => (
+                <span key={item} className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="w-4 h-4 rounded-full border border-border flex items-center justify-center flex-shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary/60 block" />
+                  </span>
+                  {item}
+                </span>
+              ))}
+            </motion.div>
+
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
                 <motion.button
                   whileHover={{ scale: 1.03, y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex items-center gap-2 px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg hover:shadow-primary/30 transition-all"
+                  className="group relative overflow-hidden flex items-center gap-2 px-8 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg transition-all"
                   data-testid="button-cta-contact"
                 >
-                  Start a Project
-                  <ArrowRight size={18} />
+                  <span className="relative z-10 flex items-center gap-2">
+                    Start My Project
+                    <ArrowRight size={18} />
+                  </span>
+                  <span className="absolute inset-0 -skew-x-12 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-in-out" />
                 </motion.button>
               </Link>
               <Link href="/contact">
@@ -850,15 +1053,25 @@ export default function Home() {
                   className="flex items-center gap-2 px-8 py-3 rounded-xl border border-border font-semibold hover:bg-card transition-all"
                   data-testid="button-cta-schedule"
                 >
-                  Schedule a Call
+                  Book a Free Call
                 </motion.button>
               </Link>
             </motion.div>
+            <motion.p variants={fadeUp} className="mt-6 text-xs text-muted-foreground/50">
+              Not ready yet?{" "}
+              <Link href="/faq"><span className="underline underline-offset-2 hover:text-foreground transition-colors cursor-pointer">Read our FAQs</span></Link>
+              {" "}or{" "}
+              <Link href="/portfolio"><span className="underline underline-offset-2 hover:text-foreground transition-colors cursor-pointer">browse case studies</span></Link>
+              {" "}first.
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
       <Footer />
+
+      {/* Sticky urgency bar */}
+      <StickyScrollCTA />
 
       {/* Video modal */}
       {activeVideo && (
