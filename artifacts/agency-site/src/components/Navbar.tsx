@@ -7,6 +7,7 @@ import { useTheme } from "@/components/theme-provider";
 const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "ROI Calculator", href: "/roi-calculator" },
   { label: "Contact", href: "/contact" },
 ];
 

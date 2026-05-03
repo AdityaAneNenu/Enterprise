@@ -340,6 +340,60 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ROI Calculator Teaser */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+          >
+            <motion.div
+              variants={fadeUp}
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/20 via-primary/5 to-transparent border border-primary/20 p-10 md:p-14"
+            >
+              <div className="absolute inset-0 -z-10">
+                <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-primary/10 blur-3xl" />
+                <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-amber-400/5 blur-3xl" />
+              </div>
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div className="max-w-xl">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3">Free Tool</span>
+                  <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
+                    How much is manual work{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+                      costing you?
+                    </span>
+                  </h2>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Our ROI Calculator shows you exactly how much time and money your team spends on tasks a custom app could automate — and when it would pay for itself.
+                  </p>
+                  <div className="flex flex-wrap gap-4 mt-6 text-sm text-muted-foreground">
+                    {["Labor cost analysis", "Break-even timeline", "5-year projection"].map((t) => (
+                      <span key={t} className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />{t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <Link href="/roi-calculator">
+                  <motion.button
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="flex-shrink-0 flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg shadow-xl hover:shadow-primary/30 transition-all"
+                    data-testid="button-roi-calculator"
+                  >
+                    Calculate My ROI
+                    <ArrowRight size={20} />
+                  </motion.button>
+                </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Contact CTA */}
       <section className="py-24 bg-secondary/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
