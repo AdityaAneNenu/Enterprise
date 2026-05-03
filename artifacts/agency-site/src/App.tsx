@@ -17,6 +17,7 @@ import TechStack from "@/pages/TechStack";
 import Transformations from "@/pages/Transformations";
 import ChatWidget from "@/components/ChatWidget";
 import AnnouncementBar from "@/components/AnnouncementBar";
+import CustomCursor from "@/components/CustomCursor";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ function App() {
     <ThemeProvider defaultTheme="dark" storageKey="agency-ui-theme">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
+          <CustomCursor />
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <AnnouncementBar />
             <Router />

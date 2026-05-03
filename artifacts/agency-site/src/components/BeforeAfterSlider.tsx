@@ -63,10 +63,12 @@ export default function BeforeAfterSlider({
     <div
       ref={containerRef}
       style={{ height }}
-      className="relative overflow-hidden rounded-2xl border border-border select-none cursor-col-resize"
+      className="relative overflow-hidden rounded-2xl border border-border select-none"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid="before-after-slider"
+      data-cursor="drag"
+      data-cursor-label="Drag"
     >
       {/* AFTER — full width base layer */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
