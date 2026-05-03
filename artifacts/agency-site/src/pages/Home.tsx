@@ -78,10 +78,48 @@ const team = [
   { name: "Ganesh Siddhartha Duppala", role: "Co-founder & Head of Design", bio: "Creative force behind the studio's design direction. Crafts interfaces that are beautiful, intuitive, and grounded in user research.", initials: "GD", color: "bg-zinc-400" },
 ];
 
+
+function SpotlightCard({
+  children,
+  className = "",
+  ...rest
+}: Omit<React.ComponentPropsWithoutRef<typeof motion.div>, "children"> & { children?: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [spot, setSpot] = useState({ x: 0, y: 0, active: false });
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`relative ${className}`}
+      onMouseMove={(e) => {
+        const r = ref.current?.getBoundingClientRect();
+        if (r) setSpot({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
+      }}
+      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      {...rest}
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(255,255,255,0.065), transparent 55%)`,
+          transition: "opacity 0.35s",
+        }}
+      />
+      {children}
+    </motion.div>
+  );
+}
+
 function SectionTitle({ tag, title, sub }: { tag: string; title: string; sub?: string }) {
   return (
     <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto mb-14">
-      <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3">{tag}</span>
+      <div className="inline-flex items-center gap-3 mb-4">
+        <span className="w-6 h-px bg-foreground/25" />
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{tag}</span>
+        <span className="w-6 h-px bg-foreground/25" />
+      </div>
       <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">{title}</h2>
       {sub && <p className="text-muted-foreground leading-relaxed">{sub}</p>}
     </motion.div>
@@ -189,11 +227,14 @@ export default function Home() {
                 <motion.button
                   whileHover={{ scale: 1.03, y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg hover:shadow-primary/30 transition-all"
+                  className="group relative overflow-hidden flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg transition-all"
                   data-testid="button-start-project"
                 >
-                  Start a Project
-                  <ArrowRight size={18} />
+                  <span className="relative z-10 flex items-center gap-2">
+                    Start a Project
+                    <ArrowRight size={18} />
+                  </span>
+                  <span className="absolute inset-0 -skew-x-12 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-in-out" />
                 </motion.button>
               </Link>
               <Link href="/portfolio">
@@ -243,12 +284,12 @@ export default function Home() {
             />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {services.map((s, i) => (
-                <motion.div
+                <SpotlightCard
                   key={s.title}
                   variants={fadeUp}
                   whileHover={{ y: -6 }}
                   transition={{ type: "spring", stiffness: 300 }}
-                  className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-xl transition-all duration-300 cursor-pointer"
+                  className="group p-6 rounded-2xl bg-card border border-border hover:border-foreground/20 hover:shadow-2xl transition-all duration-300 cursor-pointer"
                   data-testid={`card-service-${i}`}
                 >
                   <motion.div
@@ -258,12 +299,12 @@ export default function Home() {
                   >
                     <s.icon size={20} />
                   </motion.div>
-                  <h3 className="font-serif text-lg font-semibold mb-2">{s.title}</h3>
+                  <h3 className="font-serif text-lg font-semibold mb-2 transition-colors group-hover:text-foreground">{s.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
                   <div className="mt-4 flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                     Learn more <ChevronRight size={12} />
                   </div>
-                </motion.div>
+                </SpotlightCard>
               ))}
             </div>
           </motion.div>

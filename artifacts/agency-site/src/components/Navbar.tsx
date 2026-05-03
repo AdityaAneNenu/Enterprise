@@ -116,14 +116,21 @@ export default function Navbar() {
               <Link key={link.href} href={link.href}>
                 <motion.span
                   whileHover={{ y: -1 }}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  className={`relative px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer block ${
                     location === link.href
-                      ? "text-primary bg-primary/8"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                   data-testid={`nav-${link.label.toLowerCase()}`}
                 >
-                  {link.label}
+                  {location === link.href && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-lg bg-secondary/80"
+                      transition={{ type: "spring", stiffness: 380, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </motion.span>
               </Link>
             ))}
@@ -132,21 +139,30 @@ export default function Navbar() {
             <div ref={moreRef} className="relative">
               <button
                 onClick={() => setMoreOpen((v) => !v)}
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`relative flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   isMoreActive || moreOpen
-                    ? "text-primary bg-primary/8"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
                 data-testid="nav-more"
               >
-                More
-                <motion.span
-                  animate={{ rotate: moreOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="inline-flex"
-                >
-                  <ChevronDown size={14} />
-                </motion.span>
+                {(isMoreActive || moreOpen) && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-lg bg-secondary/80"
+                    transition={{ type: "spring", stiffness: 380, damping: 36 }}
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-1">
+                  More
+                  <motion.span
+                    animate={{ rotate: moreOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex"
+                  >
+                    <ChevronDown size={14} />
+                  </motion.span>
+                </span>
               </button>
 
               <AnimatePresence>
@@ -195,10 +211,11 @@ export default function Navbar() {
               <motion.button
                 whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+                className="group relative overflow-hidden px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow-md transition-all"
                 data-testid="button-get-quote"
               >
-                Get a Quote
+                <span className="relative z-10">Get a Quote</span>
+                <span className="absolute inset-0 -skew-x-12 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-in-out" />
               </motion.button>
             </Link>
 

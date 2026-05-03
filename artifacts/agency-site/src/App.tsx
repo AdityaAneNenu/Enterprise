@@ -22,6 +22,8 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import Process from "@/pages/Process";
 import ChatWidget from "@/components/ChatWidget";
+import CustomCursor from "@/components/CustomCursor";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 
@@ -64,6 +66,8 @@ function App() {
               </div>
               <Router />
               <ChatWidget />
+              <CustomCursor />
+              <ScrollProgressBar />
             </WouterRouter>
             <Toaster />
           </TooltipProvider>
