@@ -129,8 +129,14 @@ export default function Footer() {
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Forge Studio. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-end">
             <span className="text-xs text-muted-foreground">Made with care in Bengaluru 🇮🇳</span>
+            <Link href="/privacy">
+              <span className="text-xs text-muted-foreground hover:text-primary transition-colors cursor-pointer">Privacy Policy</span>
+            </Link>
+            <Link href="/terms">
+              <span className="text-xs text-muted-foreground hover:text-primary transition-colors cursor-pointer">Terms of Service</span>
+            </Link>
             <a
               href="/contact"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
