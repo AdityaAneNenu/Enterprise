@@ -5,7 +5,6 @@ import {
   Check, X, Minus, ArrowRight, Star, Shield, Zap,
   Clock, DollarSign, Users, TrendingUp, Award
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const fadeUp = {
@@ -136,7 +135,6 @@ export default function Compare() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

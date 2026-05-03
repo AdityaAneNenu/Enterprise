@@ -10,7 +10,6 @@ import {
   Lightbulb,
   MessageSquare,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const fadeUp = {
@@ -312,7 +311,6 @@ function TimelineCard({
 export default function About() {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-20 overflow-hidden">

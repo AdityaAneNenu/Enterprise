@@ -5,7 +5,6 @@ import {
   ChevronDown, Search, ArrowRight, MessageCircle,
   DollarSign, Clock, Code2, Shield, Wrench, Users
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const fadeUp = {
@@ -270,7 +269,6 @@ export default function FAQ() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

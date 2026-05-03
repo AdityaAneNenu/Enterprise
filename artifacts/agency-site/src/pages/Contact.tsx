@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, ArrowRight, ArrowLeft, Calendar, Clock, Mail, Phone, MapPin } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 
@@ -579,7 +578,6 @@ const contactInfo = [
 export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

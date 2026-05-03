@@ -5,7 +5,6 @@ import {
   ArrowLeft, Clock, Calendar, Twitter, Linkedin,
   Link2, Check, ArrowRight, ChevronRight
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { articles, getReadTime, getRelatedArticles } from "@/data/articles";
 
@@ -231,7 +230,6 @@ export default function Article() {
   if (!article) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
-        <Navbar />
         <div className="flex-1 flex items-center justify-center flex-col gap-4">
           <p className="text-muted-foreground">Article not found.</p>
           <Link href="/blog">
@@ -246,7 +244,6 @@ export default function Article() {
   return (
     <div className="min-h-screen bg-background">
       <ReadingProgressBar />
-      <Navbar />
 
       {/* Cover hero */}
       <section className={`pt-24 pb-0 bg-gradient-to-br ${article.coverGradient} relative overflow-hidden`}>

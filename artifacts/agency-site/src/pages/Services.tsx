@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 
@@ -81,7 +80,6 @@ const techStack = [
 export default function Services() {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* Hero */}
       <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">

@@ -1,28 +1,35 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, ChevronDown } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 
-const navLinks = [
+const primaryLinks = [
   { label: "About", href: "/about" },
-  { label: "Availability", href: "/availability" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Before & After", href: "/transformations" },
-  { label: "Tech Stack", href: "/tech-stack" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
+];
+
+const moreLinks = [
+  { label: "Availability", href: "/availability" },
+  { label: "Before & After", href: "/transformations" },
+  { label: "Tech Stack", href: "/tech-stack" },
   { label: "ROI Calculator", href: "/roi-calculator" },
   { label: "Compare", href: "/compare" },
   { label: "Contact", href: "/contact" },
 ];
 
+const allLinks = [...primaryLinks, ...moreLinks];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [location] = useLocation();
+  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -32,16 +39,29 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setMoreOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
+  const isMoreActive = moreLinks.some((l) => l.href === location);
+
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className={`transition-all duration-300 ${
         scrolled
           ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-sm"
           : "bg-transparent"
@@ -49,11 +69,13 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
+
+          {/* Logo */}
           <Link href="/">
             <motion.div
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2 cursor-pointer"
+              className="flex items-center gap-2 cursor-pointer flex-shrink-0"
               data-testid="logo"
             >
               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
@@ -63,15 +85,16 @@ export default function Navbar() {
             </motion.div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
+          {/* Primary nav */}
+          <nav className="hidden md:flex items-center gap-1">
+            {primaryLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <motion.span
                   whileHover={{ y: -1 }}
-                  className={`text-sm font-medium transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     location === link.href
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-primary bg-primary/8"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                   }`}
                   data-testid={`nav-${link.label.toLowerCase()}`}
                 >
@@ -79,9 +102,60 @@ export default function Navbar() {
                 </motion.span>
               </Link>
             ))}
+
+            {/* More dropdown */}
+            <div ref={moreRef} className="relative">
+              <button
+                onClick={() => setMoreOpen((v) => !v)}
+                className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  isMoreActive || moreOpen
+                    ? "text-primary bg-primary/8"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                }`}
+                data-testid="nav-more"
+              >
+                More
+                <motion.span
+                  animate={{ rotate: moreOpen ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="inline-flex"
+                >
+                  <ChevronDown size={14} />
+                </motion.span>
+              </button>
+
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="absolute top-full left-0 mt-2 w-52 rounded-xl bg-card border border-border shadow-xl overflow-hidden"
+                  >
+                    <div className="p-1.5">
+                      {moreLinks.map((link) => (
+                        <Link key={link.href} href={link.href}>
+                          <span
+                            className={`flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                              location === link.href
+                                ? "text-primary bg-primary/10"
+                                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                            }`}
+                          >
+                            {link.label}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </nav>
 
-          <div className="flex items-center gap-3">
+          {/* Right actions */}
+          <div className="flex items-center gap-2">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -114,6 +188,7 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -121,14 +196,16 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl"
+            className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl overflow-hidden"
           >
-            <div className="px-4 py-4 flex flex-col gap-3">
-              {navLinks.map((link) => (
+            <div className="px-4 py-4 flex flex-col gap-1">
+              {allLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span
-                    className={`block py-2 text-sm font-medium transition-colors cursor-pointer ${
-                      location === link.href ? "text-primary" : "text-muted-foreground"
+                    className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                      location === link.href
+                        ? "text-primary bg-primary/10"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                     }`}
                   >
                     {link.label}
@@ -136,7 +213,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link href="/contact">
-                <button className="w-full mt-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold">
+                <button className="w-full mt-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold">
                   Get a Quote
                 </button>
               </Link>

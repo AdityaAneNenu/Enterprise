@@ -19,6 +19,7 @@ import About from "@/pages/About";
 import Availability from "@/pages/Availability";
 import ChatWidget from "@/components/ChatWidget";
 import AnnouncementBar from "@/components/AnnouncementBar";
+import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/CustomCursor";
 
 const queryClient = new QueryClient();
@@ -51,7 +52,10 @@ function App() {
         <TooltipProvider>
           <CustomCursor />
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <AnnouncementBar />
+            <div className="fixed top-0 left-0 right-0 z-50">
+              <AnnouncementBar />
+              <Navbar />
+            </div>
             <Router />
             <ChatWidget />
           </WouterRouter>

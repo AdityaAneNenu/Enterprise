@@ -12,7 +12,6 @@ import {
   AlertCircle,
   X,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 // ─── Types & constants ────────────────────────────────────────────────────────
@@ -336,7 +335,6 @@ export default function Availability() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* ── Hero ── */}
       <section className="pt-32 pb-10 relative overflow-hidden">

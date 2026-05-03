@@ -2,7 +2,6 @@ import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3, Shield, Star, HelpCircle, Layers } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 import VideoTestimonialModal from "@/components/VideoTestimonialModal";
@@ -128,7 +127,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
 
       {/* Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
