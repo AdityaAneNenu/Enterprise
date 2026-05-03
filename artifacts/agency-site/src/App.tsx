@@ -1,6 +1,7 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
+import { useState, useEffect, useCallback } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -26,6 +27,7 @@ import CustomCursor from "@/components/CustomCursor";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
+import CommandPalette from "@/components/CommandPalette";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +56,20 @@ function Router() {
 }
 
 function App() {
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      e.preventDefault();
+      setCmdOpen((v) => !v);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [handleKeyDown]);
+
   return (
     <HelmetProvider>
       <ThemeProvider defaultTheme="dark" storageKey="agency-ui-theme">
@@ -62,12 +78,13 @@ function App() {
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <div className="fixed top-0 left-0 right-0 z-50">
                 <AnnouncementBar />
-                <Navbar />
+                <Navbar onOpenCommand={() => setCmdOpen(true)} />
               </div>
               <Router />
               <ChatWidget />
               <CustomCursor />
               <ScrollProgressBar />
+              <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
             </WouterRouter>
             <Toaster />
           </TooltipProvider>

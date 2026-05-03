@@ -24,7 +24,7 @@ const moreLinks = [
 
 const allLinks = [...primaryLinks, ...moreLinks];
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -197,6 +197,19 @@ export default function Navbar() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
+            {/* ⌘K trigger — desktop only */}
+            <button
+              onClick={onOpenCommand}
+              className="hidden md:inline-flex items-center gap-2 h-8 px-3 rounded-lg border border-border bg-card text-muted-foreground text-xs hover:text-foreground hover:border-foreground/30 transition-all"
+              aria-label="Open command palette"
+            >
+              <span className="hidden lg:inline">Search…</span>
+              <span className="inline-flex items-center gap-0.5">
+                <kbd className="font-mono text-[10px] px-1 py-0.5 rounded bg-secondary border border-border text-muted-foreground">⌘</kbd>
+                <kbd className="font-mono text-[10px] px-1 py-0.5 rounded bg-secondary border border-border text-muted-foreground">K</kbd>
+              </span>
+            </button>
+
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
