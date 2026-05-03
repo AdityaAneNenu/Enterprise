@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, SplitSquareHorizontal } from "lucide-react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -205,6 +205,46 @@ export default function Portfolio() {
                 >
                   Start a Conversation
                   <ArrowRight size={16} />
+                </motion.button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Before & After teaser */}
+      <section className="py-14 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 rounded-2xl bg-secondary/40 border border-border"
+          >
+            <div className="flex items-start gap-5">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <SplitSquareHorizontal size={22} className="text-primary" />
+              </div>
+              <div>
+                <motion.h3 variants={fadeUp} className="font-serif text-xl font-bold mb-1.5">
+                  See the before & after
+                </motion.h3>
+                <motion.p variants={fadeUp} className="text-muted-foreground text-sm max-w-lg">
+                  Drag a slider to compare the old design against the finished product — real projects, real results, fully interactive.
+                </motion.p>
+              </div>
+            </div>
+            <motion.div variants={fadeUp} className="flex-shrink-0">
+              <Link href="/transformations">
+                <motion.button
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/20 whitespace-nowrap"
+                  data-testid="button-transformations-teaser"
+                >
+                  View transformations
+                  <ArrowRight size={15} />
                 </motion.button>
               </Link>
             </motion.div>
