@@ -380,6 +380,19 @@ export default function Home() {
                 <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
                 Next availability: Q3 2026
               </div>
+              <Link href="/careers">
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors cursor-pointer">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <motion.span
+                      animate={{ scale: [1, 1.8, 1], opacity: [0.7, 0, 0.7] }}
+                      transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+                      className="absolute inline-flex h-full w-full rounded-full bg-foreground/40"
+                    />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-foreground/60" />
+                  </span>
+                  We're hiring — 4 open roles
+                </div>
+              </Link>
             </motion.div>
 
             <motion.h1

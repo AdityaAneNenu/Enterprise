@@ -702,6 +702,63 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* What happens next */}
+      <section className="py-20 bg-secondary/20 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.span variants={fadeUp} className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-4">
+              After you reach out
+            </motion.span>
+            <motion.h2 variants={fadeUp} className="font-serif text-3xl font-bold mb-14">
+              What happens next
+            </motion.h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  num: "01",
+                  title: "We review your brief",
+                  desc: "Within 4 hours on weekdays. We read every submission personally — no auto-responders, no form emails that go nowhere.",
+                  time: "Within 4 hrs",
+                },
+                {
+                  num: "02",
+                  title: "A real human replies",
+                  desc: "A founder or senior team member responds directly — with initial thoughts, honest questions, and a proposed call slot.",
+                  time: "Within 24 hrs",
+                },
+                {
+                  num: "03",
+                  title: "30-min discovery call",
+                  desc: "We understand your goals, constraints, and timeline. You'll know if we're the right fit by the end of the call.",
+                  time: "Day 2–3",
+                },
+                {
+                  num: "04",
+                  title: "Fixed-fee proposal",
+                  desc: "A clear, scoped proposal with no hidden costs and no upsells — just an honest path forward and a start date.",
+                  time: "Within 5 days",
+                },
+              ].map((step) => (
+                <motion.div
+                  key={step.num}
+                  variants={fadeUp}
+                  className="p-6 rounded-2xl border border-border bg-card"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{step.num}</span>
+                    <span className="px-2 py-0.5 rounded-md bg-secondary text-[10px] font-semibold text-muted-foreground border border-border">
+                      {step.time}
+                    </span>
+                  </div>
+                  <h3 className="font-semibold mb-2">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

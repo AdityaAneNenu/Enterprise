@@ -32,7 +32,7 @@ const team = [
     role: "Co-founder & CTO",
     bio: "Full-stack architect with deep expertise in scalable systems and cloud platforms. Obsessed with clean code and elegant solutions.",
     avatar: "DL",
-    gradient: "from-blue-500 to-indigo-600",
+    gradient: "from-zinc-600 to-zinc-800",
     twitter: "#",
     linkedin: "#",
   },
@@ -50,7 +50,7 @@ const team = [
     role: "Co-founder & Head of Design",
     bio: "Creative force behind the studio's design direction. Crafts interfaces that are beautiful, intuitive, and grounded in user research.",
     avatar: "GD",
-    gradient: "from-emerald-500 to-teal-600",
+    gradient: "from-zinc-400 to-zinc-600",
     twitter: "#",
     linkedin: "#",
   },
@@ -96,8 +96,8 @@ const values = [
     icon: MessageSquare,
     title: "Asynchronous by default",
     desc: "We document decisions, write clearly, and respect your time. Meetings exist when async falls short — not as a default.",
-    color: "text-cyan-400",
-    bg: "bg-cyan-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
 ];
 
@@ -577,6 +577,51 @@ export default function About() {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── We're Hiring Banner ── */}
+      <section className="py-16 bg-secondary/20 border-y border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+          >
+            <div>
+              <motion.div variants={fadeUp} className="flex items-center gap-2 mb-3">
+                <span className="relative flex h-2 w-2">
+                  <motion.span
+                    animate={{ scale: [1, 1.8, 1], opacity: [0.7, 0, 0.7] }}
+                    transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+                    className="absolute inline-flex h-full w-full rounded-full bg-foreground/50"
+                  />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground/70" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-widest text-primary">We're hiring — 4 open roles</span>
+              </motion.div>
+              <motion.h2 variants={fadeUp} className="font-serif text-2xl sm:text-3xl font-bold mb-2">
+                Do the best work of your career.
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-muted-foreground max-w-xl leading-relaxed">
+                Senior Frontend, Backend, Product Designer, Engagement Manager. Fully remote, top-quartile pay. No junior devs, no death-march sprints.
+              </motion.p>
+            </div>
+            <motion.div variants={fadeUp} className="flex-shrink-0">
+              <Link href="/careers">
+                <motion.button
+                  whileHover={{ scale: 1.04, y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm whitespace-nowrap"
+                >
+                  View open roles
+                  <ArrowRight size={15} />
+                </motion.button>
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </section>

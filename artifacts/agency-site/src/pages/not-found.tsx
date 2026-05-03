@@ -10,6 +10,7 @@ const suggestions = [
   { label: "View our work", href: "/portfolio" },
   { label: "Our services", href: "/services" },
   { label: "About the team", href: "/about" },
+  { label: "We're hiring", href: "/careers" },
   { label: "Get in touch", href: "/contact" },
 ];
 
@@ -23,10 +24,27 @@ export default function NotFound() {
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="max-w-xl"
+            className="max-w-xl relative"
           >
+            {/* Decorative 404 */}
+            <div
+              aria-hidden
+              className="absolute -top-8 -left-4 select-none pointer-events-none"
+              style={{
+                fontFamily: "serif",
+                fontWeight: 900,
+                fontSize: "clamp(8rem, 22vw, 18rem)",
+                lineHeight: 1,
+                color: "transparent",
+                WebkitTextStroke: "1px rgba(255,255,255,0.06)",
+                zIndex: 0,
+              }}
+            >
+              404
+            </div>
+
             {/* 404 badge */}
-            <motion.div variants={fadeUp} className="mb-6">
+            <motion.div variants={fadeUp} className="mb-6 relative z-10">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full">
                 404 — Page not found
               </span>
@@ -35,24 +53,24 @@ export default function NotFound() {
             {/* Heading */}
             <motion.h1
               variants={fadeUp}
-              className="font-serif text-5xl sm:text-6xl font-bold leading-tight mb-4"
+              className="font-serif text-5xl sm:text-6xl font-bold leading-tight mb-4 relative z-10"
             >
               Nothing here.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
+              <span className="text-muted-foreground/40">
                 Yet.
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="text-muted-foreground text-lg leading-relaxed mb-10"
+              className="text-muted-foreground text-lg leading-relaxed mb-10 relative z-10"
             >
               The page you're looking for doesn't exist or has been moved. Here
               are some places that definitely do exist.
             </motion.p>
 
             {/* Suggestion links */}
-            <motion.ul variants={stagger} className="flex flex-wrap gap-3 mb-10">
+            <motion.ul variants={stagger} className="flex flex-wrap gap-3 mb-10 relative z-10">
               {suggestions.map(({ label, href }) => (
                 <motion.li key={label} variants={fadeUp}>
                   <Link href={href}>
@@ -66,7 +84,7 @@ export default function NotFound() {
             </motion.ul>
 
             {/* CTA buttons */}
-            <motion.div variants={fadeUp} className="flex items-center gap-3">
+            <motion.div variants={fadeUp} className="flex items-center gap-3 relative z-10">
               <Link href="/">
                 <motion.span
                   whileHover={{ scale: 1.02 }}

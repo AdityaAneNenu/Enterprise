@@ -375,6 +375,94 @@ export default function Pricing() {
         </div>
       </section>
 
+      {/* Comparison table */}
+      <section className="py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.span variants={fadeUp} className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+              How we stack up
+            </motion.span>
+            <motion.h2 variants={fadeUp} className="font-serif text-3xl font-bold mb-4">
+              Forge vs. the alternatives
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground mb-12 max-w-lg">
+              Before you decide, here's an honest look at how working with Forge compares to your other options.
+            </motion.p>
+            <motion.div variants={fadeUp} className="rounded-2xl border border-border overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left p-5 font-semibold text-muted-foreground w-[38%]" />
+                      <th className="p-5 text-center">
+                        <div className="inline-flex flex-col items-center gap-1">
+                          <span className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-xs font-bold border border-primary/20">Forge Studio</span>
+                        </div>
+                      </th>
+                      <th className="p-5 text-center text-xs font-semibold text-muted-foreground">Other agencies</th>
+                      <th className="p-5 text-center text-xs font-semibold text-muted-foreground">Hiring in-house</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {[
+                      {
+                        feature: "Senior engineers on every task",
+                        forge: "✓",
+                        others: "Often juniors",
+                        inhouse: "Depends on hiring",
+                      },
+                      {
+                        feature: "Fixed-fee pricing",
+                        forge: "✓ Always",
+                        others: "Usually hourly",
+                        inhouse: "Salary + overhead",
+                      },
+                      {
+                        feature: "Time to first deliverable",
+                        forge: "1–2 weeks",
+                        others: "4–8 weeks",
+                        inhouse: "3–6 months to hire",
+                      },
+                      {
+                        feature: "Full IP ownership",
+                        forge: "✓ Immediate",
+                        others: "Read the contract",
+                        inhouse: "✓",
+                      },
+                      {
+                        feature: "Direct access to builders",
+                        forge: "✓ Always",
+                        others: "Account managers",
+                        inhouse: "✓",
+                      },
+                      {
+                        feature: "Scale up / down quickly",
+                        forge: "✓",
+                        others: "Contract dependent",
+                        inhouse: "Slow & expensive",
+                      },
+                      {
+                        feature: "Code quality guarantee",
+                        forge: "✓ Written policy",
+                        others: "Varies widely",
+                        inhouse: "Hire well or suffer",
+                      },
+                    ].map((row, i) => (
+                      <tr key={row.feature} className={i % 2 === 0 ? "bg-secondary/20" : ""}>
+                        <td className="p-5 font-medium text-foreground/80">{row.feature}</td>
+                        <td className="p-5 text-center font-semibold text-foreground">{row.forge}</td>
+                        <td className="p-5 text-center text-muted-foreground">{row.others}</td>
+                        <td className="p-5 text-center text-muted-foreground">{row.inhouse}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-16 bg-secondary/30">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
