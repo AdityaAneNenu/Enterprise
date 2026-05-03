@@ -1,61 +1,120 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Github, Twitter, Linkedin } from "lucide-react";
+import { Github, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
-const footerLinks = {
-  Company: [
-    { label: "Services", href: "/services" },
-    { label: "Portfolio", href: "/portfolio" },
-    { label: "Contact", href: "/contact" },
-  ],
-  Services: [
-    { label: "Web Development", href: "/services" },
-    { label: "Mobile Apps", href: "/services" },
-    { label: "UI/UX Design", href: "/services" },
-    { label: "Cloud Solutions", href: "/services" },
-  ],
-};
+const sitemap = [
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Tools",
+    links: [
+      { label: "ROI Calculator", href: "/roi-calculator" },
+      { label: "Compare Us", href: "/compare" },
+      { label: "Tech Stack", href: "/tech-stack" },
+      { label: "Transformations", href: "/transformations" },
+      { label: "Availability", href: "/availability" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "Web Development", href: "/services" },
+      { label: "Mobile Apps", href: "/services" },
+      { label: "UI / UX Design", href: "/services" },
+      { label: "Cloud & DevOps", href: "/services" },
+      { label: "Data & Analytics", href: "/services" },
+    ],
+  },
+];
+
+const socials = [
+  { icon: Github, href: "#", label: "GitHub" },
+  { icon: Twitter, href: "#", label: "Twitter / X" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Instagram, href: "#", label: "Instagram" },
+];
+
+const contact = [
+  { icon: Mail, value: "hello@forgestudio.io", href: "mailto:hello@forgestudio.io" },
+  { icon: Phone, value: "+91 98765 43210", href: "tel:+919876543210" },
+  { icon: MapPin, value: "Bengaluru, India", href: "#" },
+];
 
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm font-serif">F</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Main grid */}
+        <div className="py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-12">
+
+          {/* Brand column */}
+          <div>
+            <Link href="/">
+              <div className="flex items-center gap-2.5 mb-5 w-fit">
+                <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                  <span className="text-primary-foreground font-black text-base font-serif">F</span>
+                </div>
+                <span className="font-serif font-bold text-xl tracking-tight">Forge Studio</span>
               </div>
-              <span className="font-serif font-bold text-lg">Forge Studio</span>
-            </div>
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-              We craft exceptional digital products that help ambitious companies grow. Precision engineering meets thoughtful design.
+            </Link>
+
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-[260px] mb-6">
+              A small, senior engineering and design team that partners with ambitious companies to build products worth using.
             </p>
-            <div className="flex items-center gap-3 mt-6">
-              {[Github, Twitter, Linkedin].map((Icon, i) => (
+
+            {/* Contact info */}
+            <ul className="space-y-2.5 mb-7">
+              {contact.map(({ icon: Icon, value, href }) => (
+                <li key={value}>
+                  <a
+                    href={href}
+                    className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors group"
+                  >
+                    <Icon size={13} className="text-primary/60 flex-shrink-0" />
+                    <span>{value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {/* Socials */}
+            <div className="flex items-center gap-2">
+              {socials.map(({ icon: Icon, href, label }) => (
                 <motion.a
-                  key={i}
-                  href="#"
-                  whileHover={{ scale: 1.15, y: -2 }}
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  whileHover={{ scale: 1.12, y: -2 }}
                   whileTap={{ scale: 0.9 }}
-                  className="p-2 rounded-lg bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid={`link-social-${i}`}
+                  className="p-2 rounded-lg bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
                 >
-                  <Icon size={16} />
+                  <Icon size={15} />
                 </motion.a>
               ))}
             </div>
           </div>
 
-          {Object.entries(footerLinks).map(([title, links]) => (
+          {/* Sitemap columns */}
+          {sitemap.map(({ title, links }) => (
             <div key={title}>
-              <h4 className="text-sm font-semibold mb-4 text-foreground">{title}</h4>
-              <ul className="space-y-2">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href}>
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
+                {title}
+              </h4>
+              <ul className="space-y-2.5">
+                {links.map(({ label, href }) => (
+                  <li key={label}>
+                    <Link href={href}>
                       <span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                        {link.label}
+                        {label}
                       </span>
                     </Link>
                   </li>
@@ -65,14 +124,22 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Bottom bar */}
+        <div className="py-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Forge Studio. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground">
-            Built with precision and care.
-          </p>
+          <div className="flex items-center gap-4">
+            <span className="text-xs text-muted-foreground">Made with care in Bengaluru 🇮🇳</span>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              Start a project <ArrowUpRight size={11} />
+            </a>
+          </div>
         </div>
+
       </div>
     </footer>
   );
