@@ -1,7 +1,8 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
 import { useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -32,26 +33,42 @@ import CommandPalette from "@/components/CommandPalette";
 const queryClient = new QueryClient();
 
 function Router() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location]);
+
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/services" component={Services} />
-      <Route path="/portfolio" component={Portfolio} />
-      <Route path="/contact" component={Contact} />
-      <Route path="/roi-calculator" component={ROICalculator} />
-      <Route path="/compare" component={Compare} />
-      <Route path="/blog" component={Blog} />
-      <Route path="/blog/:slug" component={Article} />
-      <Route path="/faq" component={FAQ} />
-      <Route path="/tech-stack" component={TechStack} />
-      <Route path="/transformations" component={Transformations} />
-      <Route path="/about" component={About} />
-      <Route path="/availability" component={Availability} />
-      <Route path="/privacy" component={Privacy} />
-      <Route path="/terms" component={Terms} />
-      <Route path="/process" component={Process} />
-      <Route component={NotFound} />
-    </Switch>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const } }}
+        exit={{ opacity: 0, y: -8, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] as const } }}
+        style={{ willChange: "opacity, transform" }}
+      >
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/services" component={Services} />
+          <Route path="/portfolio" component={Portfolio} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/roi-calculator" component={ROICalculator} />
+          <Route path="/compare" component={Compare} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={Article} />
+          <Route path="/faq" component={FAQ} />
+          <Route path="/tech-stack" component={TechStack} />
+          <Route path="/transformations" component={Transformations} />
+          <Route path="/about" component={About} />
+          <Route path="/availability" component={Availability} />
+          <Route path="/privacy" component={Privacy} />
+          <Route path="/terms" component={Terms} />
+          <Route path="/process" component={Process} />
+          <Route component={NotFound} />
+        </Switch>
+      </motion.div>
+    </AnimatePresence>
   );
 }
 
