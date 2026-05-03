@@ -6,6 +6,7 @@ import { z } from "zod";
 import { CheckCircle2, ArrowRight, ArrowLeft, Calendar, Clock, Mail, Phone, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import VisitorCounter from "@/components/VisitorCounter";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -620,6 +621,9 @@ export default function Contact() {
                 </p>
                 <p className="text-xs text-muted-foreground">Q2 2026 · Next intake starts Q3</p>
               </div>
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-5">
+              <VisitorCounter base={7} message="people are filling out this form right now" variant="badge" />
             </motion.div>
           </motion.div>
         </div>

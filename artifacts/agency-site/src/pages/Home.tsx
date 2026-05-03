@@ -4,6 +4,7 @@ import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3, Shield, Star, HelpCircle, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import VisitorCounter from "@/components/VisitorCounter";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -163,6 +164,10 @@ export default function Home() {
                   <ChevronRight size={18} />
                 </motion.button>
               </Link>
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="mt-6">
+              <VisitorCounter base={19} message="people are viewing this page" variant="pill" />
             </motion.div>
 
             <motion.div variants={fadeUp} className="flex items-center gap-6 mt-12 pt-8 border-t border-border">

@@ -3,6 +3,7 @@ import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, Arr
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import VisitorCounter from "@/components/VisitorCounter";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -103,9 +104,12 @@ export default function Services() {
                 ship great software
               </span>
             </motion.h1>
-            <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+            <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-2xl mb-6">
               We offer end-to-end digital product services — from the first whiteboard sketch to a production system handling millions of users.
             </motion.p>
+            <motion.div variants={fadeUp}>
+              <VisitorCounter base={11} message="people are browsing our services" variant="pill" />
+            </motion.div>
           </motion.div>
         </div>
       </section>
