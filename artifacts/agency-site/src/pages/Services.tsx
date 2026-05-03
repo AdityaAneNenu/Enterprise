@@ -6,7 +6,7 @@ import VisitorCounter from "@/components/VisitorCounter";
 import Seo, { makeBreadcrumb, makeServiceSchema } from "@/components/Seo";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
