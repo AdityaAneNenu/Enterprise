@@ -7,6 +7,7 @@ import {
   CheckCircle2, AlertCircle
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -208,6 +209,12 @@ export default function ROICalculator() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="ROI Calculator"
+        description="Calculate the return on investment of custom software for your business. See how automating manual workflows can reduce costs and reclaim hundreds of hours per year."
+        path="/roi-calculator"
+        jsonLd={makeBreadcrumb([{ name: "ROI Calculator", href: "/roi-calculator" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

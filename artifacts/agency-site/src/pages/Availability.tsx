@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 import {
   ChevronLeft,
   ChevronRight,
@@ -335,6 +336,12 @@ export default function Availability() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Check Availability"
+        description="See Forge Studio's current project availability and book a free 30-minute discovery call. We run 3–4 concurrent projects — check if we have capacity for yours."
+        path="/availability"
+        jsonLd={makeBreadcrumb([{ name: "Availability", href: "/availability" }])}
+      />
 
       {/* ── Hero ── */}
       <section className="pt-32 pb-10 relative overflow-hidden">

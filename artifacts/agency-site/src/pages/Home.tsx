@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3,
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 import VideoTestimonialModal from "@/components/VideoTestimonialModal";
+import Seo from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -127,6 +128,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Forge Studio"
+        description="We build web apps, mobile apps, and SaaS products for ambitious companies. Fixed-fee engagements, senior engineers, and no black boxes. Based in Bengaluru, India."
+        path="/"
+      />
 
       {/* Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden">

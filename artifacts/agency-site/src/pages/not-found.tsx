@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, Home, Search } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -19,6 +20,7 @@ const suggestions = [
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Seo title="Page Not Found" description="This page doesn't exist." path="/404" noindex />
       <main className="flex-1 flex items-center justify-center pt-[104px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <motion.div

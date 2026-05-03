@@ -3,6 +3,7 @@ import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, Arr
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
+import Seo, { makeBreadcrumb, makeServiceSchema } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -80,6 +81,15 @@ const techStack = [
 export default function Services() {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Services"
+        description="Web development, mobile apps, UI/UX design, cloud infrastructure, data analytics, and security QA. Fixed-fee engagements with a senior team — no outsourcing, no juniors."
+        path="/services"
+        jsonLd={[
+          makeBreadcrumb([{ name: "Services", href: "/services" }]),
+          makeServiceSchema(services.map((s) => ({ name: s.title, description: s.desc }))),
+        ]}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">

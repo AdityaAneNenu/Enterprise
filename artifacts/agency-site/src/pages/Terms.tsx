@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { FileText, ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -55,6 +56,12 @@ const sections = [
 export default function Terms() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Seo
+        title="Terms of Service"
+        description="The terms governing how Forge Studio works with clients — payment structure, intellectual property, confidentiality, scope changes, and governing law."
+        path="/terms"
+        jsonLd={makeBreadcrumb([{ name: "Terms of Service", href: "/terms" }])}
+      />
       <main className="flex-1 pt-[104px]">
 
         {/* Hero */}

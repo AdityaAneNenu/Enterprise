@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import Footer from "@/components/Footer";
 import { articles, getReadTime } from "@/data/articles";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -28,6 +29,12 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Blog"
+        description="Insights on product design, software engineering, and building digital products. Written by the founding team at Forge Studio."
+        path="/blog"
+        jsonLd={makeBreadcrumb([{ name: "Blog", href: "/blog" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

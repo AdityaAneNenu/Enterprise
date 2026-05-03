@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Shield, ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -51,6 +52,12 @@ const sections = [
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Seo
+        title="Privacy Policy"
+        description="How Forge Studio collects, uses, and protects your personal data. We collect only what we need and never sell it."
+        path="/privacy"
+        jsonLd={makeBreadcrumb([{ name: "Privacy Policy", href: "/privacy" }])}
+      />
       <main className="flex-1 pt-[104px]">
 
         {/* Hero */}

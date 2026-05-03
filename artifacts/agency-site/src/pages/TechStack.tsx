@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, X, ExternalLink, Layers, Zap } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -540,6 +541,12 @@ export default function TechStack() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Our Tech Stack"
+        description="Explore the technologies Forge Studio uses to build modern web apps, mobile products, and cloud infrastructure — React, TypeScript, Node.js, AWS, and more."
+        path="/tech-stack"
+        jsonLd={makeBreadcrumb([{ name: "Tech Stack", href: "/tech-stack" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

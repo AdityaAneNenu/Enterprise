@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import { articles, getReadTime, getRelatedArticles } from "@/data/articles";
+import Seo, { makeBreadcrumb, makeBlogPosting } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -243,6 +244,19 @@ export default function Article() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title={article.title}
+        description={article.excerpt}
+        path={`/blog/${article.slug}`}
+        type="article"
+        jsonLd={[
+          makeBreadcrumb([
+            { name: "Blog", href: "/blog" },
+            { name: article.title, href: `/blog/${article.slug}` },
+          ]),
+          makeBlogPosting(article),
+        ]}
+      />
       <ReadingProgressBar />
 
       {/* Cover hero */}

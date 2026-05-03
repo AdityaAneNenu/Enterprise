@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ExternalLink, SplitSquareHorizontal } from "lucide-react";
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -76,6 +77,12 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Portfolio"
+        description="Web apps, mobile products, and SaaS platforms designed and engineered by Forge Studio. See case studies across fintech, healthtech, e-commerce, and more."
+        path="/portfolio"
+        jsonLd={makeBreadcrumb([{ name: "Portfolio", href: "/portfolio" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">

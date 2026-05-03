@@ -6,6 +6,7 @@ import {
   DollarSign, Clock, Code2, Shield, Wrench, Users
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb, makeFaqSchema } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -267,8 +268,18 @@ export default function FAQ() {
 
   const totalVisible = filtered.reduce((n, c) => n + c.items.length, 0);
 
+  const faqSchema = makeFaqSchema(
+    categories.flatMap((c) => c.items).slice(0, 20)
+  );
+
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="FAQ"
+        description="Common questions about working with Forge Studio — pricing, process, technical approach, intellectual property, and post-launch support."
+        path="/faq"
+        jsonLd={[makeBreadcrumb([{ name: "FAQ", href: "/faq" }]), faqSchema]}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 import {
   ArrowRight, CheckCircle2, Clock, Users, MessageSquare,
   Lightbulb, Code2, Rocket, HeartHandshake, Calendar,
@@ -277,6 +278,12 @@ function FAQ({ q, a }: { q: string; a: string }) {
 export default function Process() {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Our Process"
+        description="How we take your idea from discovery to a live product — six phases, fixed fees, weekly demos, and no black boxes. Discovery to launch in 12–20 weeks."
+        path="/process"
+        jsonLd={makeBreadcrumb([{ name: "Our Process", href: "/process" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">

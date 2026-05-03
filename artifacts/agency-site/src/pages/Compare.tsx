@@ -6,6 +6,7 @@ import {
   Clock, DollarSign, Users, TrendingUp, Award
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -135,6 +136,12 @@ export default function Compare() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Compare Forge Studio"
+        description="See how Forge Studio compares to freelancers, large agencies, and offshore development shops across quality, transparency, speed, and price."
+        path="/compare"
+        jsonLd={makeBreadcrumb([{ name: "Compare", href: "/compare" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

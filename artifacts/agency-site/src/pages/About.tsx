@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 import {
   ArrowRight,
   Zap,
@@ -293,6 +294,12 @@ function TimelineCard({
 export default function About() {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="About Us"
+        description="Meet the founding team behind Forge Studio — a senior engineering and design studio based in Bengaluru, India, building products for ambitious companies worldwide."
+        path="/about"
+        jsonLd={makeBreadcrumb([{ name: "About", href: "/about" }])}
+      />
 
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-20 overflow-hidden">

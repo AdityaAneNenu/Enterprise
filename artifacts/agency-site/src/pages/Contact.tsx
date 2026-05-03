@@ -6,6 +6,7 @@ import { z } from "zod";
 import { CheckCircle2, ArrowRight, ArrowLeft, Calendar, Clock, Mail, Phone, MapPin } from "lucide-react";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -578,6 +579,12 @@ const contactInfo = [
 export default function Contact() {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Get a Quote"
+        description="Tell us about your project. We'll respond within 24 hours with an honest assessment and a clear path forward. No commitment required."
+        path="/contact"
+        jsonLd={makeBreadcrumb([{ name: "Contact", href: "/contact" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">

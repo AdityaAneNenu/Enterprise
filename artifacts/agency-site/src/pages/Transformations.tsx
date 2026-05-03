@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Clock, ChevronRight, Minus } from "lucide-react";
 import Footer from "@/components/Footer";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import Seo, { makeBreadcrumb } from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -596,6 +597,12 @@ export default function Transformations() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Before & After"
+        description="Real design transformations — before and after screenshots of products we redesigned for better usability, performance, and conversion rates."
+        path="/transformations"
+        jsonLd={makeBreadcrumb([{ name: "Before & After", href: "/transformations" }])}
+      />
 
       {/* Hero */}
       <section className="pt-32 pb-14 bg-secondary/30 relative overflow-hidden">
