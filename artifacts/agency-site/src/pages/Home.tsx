@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3,
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
+import VideoTestimonialModal from "@/components/VideoTestimonialModal";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -86,7 +87,45 @@ function SectionTitle({ tag, title, sub }: { tag: string; title: string; sub?: s
   );
 }
 
+const videoTestimonials = [
+  {
+    videoId: "qp0HIF3SfI4",
+    name: "Marcus Webb",
+    role: "CEO",
+    company: "HealthFlow",
+    quote: "Forge Studio didn't just build what we asked for — they pushed back on two features that would have hurt our onboarding. That saved us months.",
+    result: "40% reduction in admin time",
+    gradient: "from-blue-600 to-indigo-800",
+    avatar: "MW",
+    duration: "2:14",
+  },
+  {
+    videoId: "4pKly2JojMw",
+    name: "Sarah Kim",
+    role: "CTO",
+    company: "TradeSpark",
+    quote: "I've worked with four agencies. Forge is the first one where I didn't have to explain things twice. They came in asking better questions than our internal team.",
+    result: "Acquired for $24M, 18 months post-launch",
+    gradient: "from-emerald-600 to-teal-800",
+    avatar: "SK",
+    duration: "3:07",
+  },
+  {
+    videoId: "UF8uR6Z6KLc",
+    name: "James Chen",
+    role: "Founder",
+    company: "NomadCard",
+    quote: "They shipped our v1 in 9 weeks. The code quality was so good our Series A investors specifically called it out in due diligence.",
+    result: "180K users in first year",
+    gradient: "from-amber-600 to-orange-700",
+    avatar: "JC",
+    duration: "2:41",
+  },
+];
+
 export default function Home() {
+  const [activeVideo, setActiveVideo] = useState<(typeof videoTestimonials)[0] | null>(null);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -319,6 +358,108 @@ export default function Home() {
                 <p className="text-sm font-medium opacity-70">{s.label}</p>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Video Testimonials */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <SectionTitle
+              tag="Client Stories"
+              title="Hear it from the people who shipped with us"
+              sub="Short, honest videos from founders and CTOs about working with Forge Studio."
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {videoTestimonials.map((t, i) => (
+                <motion.div
+                  key={t.name}
+                  variants={fadeUp}
+                  whileHover={{ y: -6 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="group relative rounded-2xl overflow-hidden border border-border bg-card hover:border-primary/30 hover:shadow-xl transition-all duration-300"
+                  data-testid={`card-video-testimonial-${i}`}
+                >
+                  {/* Thumbnail */}
+                  <div className="relative overflow-hidden">
+                    <div className={`h-48 bg-gradient-to-br ${t.gradient} relative`}>
+                      {/* Noise texture overlay */}
+                      <div className="absolute inset-0 opacity-20"
+                        style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E\")", backgroundSize: "128px" }} />
+                      {/* Gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                      {/* Avatar initials */}
+                      <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white font-bold text-sm">
+                        {t.avatar}
+                      </div>
+                      {/* Duration badge */}
+                      <div className="absolute top-4 right-4 px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-sm text-white text-[10px] font-mono">
+                        {t.duration}
+                      </div>
+                      {/* Play button — centered */}
+                      <button
+                        onClick={() => setActiveVideo(t)}
+                        className="absolute inset-0 flex items-center justify-center"
+                        aria-label={`Play ${t.name}'s testimonial`}
+                        data-cursor="link"
+                      >
+                        <motion.div
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.93 }}
+                          className="relative"
+                        >
+                          {/* Pulsing ring */}
+                          <motion.div
+                            animate={{ scale: [1, 1.35, 1], opacity: [0.4, 0, 0.4] }}
+                            transition={{ repeat: Infinity, duration: 2.2, ease: "easeOut" }}
+                            className="absolute inset-0 rounded-full bg-white/30"
+                          />
+                          {/* Play circle */}
+                          <div className="relative w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center shadow-xl group-hover:bg-white/35 transition-colors">
+                            {/* Triangle play icon */}
+                            <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5 ml-0.5">
+                              <path d="M8 5v14l11-7z" />
+                            </svg>
+                          </div>
+                        </motion.div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Card content */}
+                  <div className="p-5">
+                    <div className="flex items-center gap-0.5 mb-3">
+                      {[...Array(5)].map((_, si) => (
+                        <Star key={si} size={11} className="text-primary fill-primary" />
+                      ))}
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3 italic">
+                      "{t.quote}"
+                    </p>
+                    <div className="flex items-center justify-between pt-3 border-t border-border">
+                      <div>
+                        <p className="text-sm font-semibold">{t.name}</p>
+                        <p className="text-xs text-muted-foreground">{t.role} · {t.company}</p>
+                      </div>
+                      <button
+                        onClick={() => setActiveVideo(t)}
+                        className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                        data-cursor="link"
+                      >
+                        Watch
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 ml-0.5"><path d="M8 5v14l11-7z" /></svg>
+                      </button>
+                    </div>
+                    {/* Result metric */}
+                    <div className="mt-3 px-3 py-2 rounded-lg bg-primary/8 border border-primary/15">
+                      <p className="text-[10px] font-bold text-primary uppercase tracking-wider mb-0.5">Result</p>
+                      <p className="text-xs text-foreground font-medium">{t.result}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -594,6 +735,18 @@ export default function Home() {
       </section>
 
       <Footer />
+
+      {/* Video modal */}
+      {activeVideo && (
+        <VideoTestimonialModal
+          isOpen={!!activeVideo}
+          onClose={() => setActiveVideo(null)}
+          videoId={activeVideo.videoId}
+          name={activeVideo.name}
+          role={activeVideo.role}
+          company={activeVideo.company}
+        />
+      )}
     </div>
   );
 }
