@@ -221,7 +221,7 @@ export default function ROICalculator() {
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 right-1/3 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-foreground/3 blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
@@ -230,7 +230,7 @@ export default function ROICalculator() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               How much could you{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 save?
               </span>
             </motion.h1>
@@ -406,7 +406,7 @@ export default function ROICalculator() {
                     label="Break-even point"
                     value={`${calc.breakEvenMonths} mo`}
                     sub="Time to recoup investment"
-                    color="bg-blue-500/10"
+                    color="bg-zinc-500/10"
                     testId="result-breakeven"
                   />
                   <ResultCard
@@ -414,7 +414,7 @@ export default function ROICalculator() {
                     label="Efficiency gain"
                     value={`${calc.efficiencyGain}%`}
                     sub="Less time on manual work"
-                    color="bg-purple-500/10"
+                    color="bg-zinc-500/10"
                     testId="result-efficiency"
                   />
                   <ResultCard
@@ -431,7 +431,7 @@ export default function ROICalculator() {
                     label="5-year net benefit"
                     value={formatCurrency(calc.fiveYearNet)}
                     sub="Compounding returns"
-                    color="bg-emerald-500/10"
+                    color="bg-zinc-500/10"
                     testId="result-5year"
                   />
                 </div>
@@ -460,12 +460,12 @@ export default function ROICalculator() {
                     >
                       <div className="pt-4 space-y-3">
                         {[
-                          { label: "Annual manual labor cost", value: formatCurrency(calc.annualManualCost), color: "text-red-400" },
-                          { label: "Annual tool/subscription costs", value: formatCurrency(calc.annualToolCost), color: "text-orange-400" },
-                          { label: "Total annual waste", value: formatCurrency(calc.totalAnnualWaste), color: "text-red-500", bold: true },
-                          { label: "Labor savings from automation", value: formatCurrency(calc.laborSavings), color: "text-green-400" },
-                          { label: "Tool consolidation savings", value: formatCurrency(calc.toolSavings), color: "text-emerald-400" },
-                          { label: "Estimated app investment", value: formatCurrency(calc.appInvestment), color: "text-blue-400" },
+                          { label: "Annual manual labor cost", value: formatCurrency(calc.annualManualCost), color: "text-muted-foreground" },
+                          { label: "Annual tool/subscription costs", value: formatCurrency(calc.annualToolCost), color: "text-zinc-400" },
+                          { label: "Total annual waste", value: formatCurrency(calc.totalAnnualWaste), color: "text-foreground/60", bold: true },
+                          { label: "Labor savings from automation", value: formatCurrency(calc.laborSavings), color: "text-foreground" },
+                          { label: "Tool consolidation savings", value: formatCurrency(calc.toolSavings), color: "text-foreground/80" },
+                          { label: "Estimated app investment", value: formatCurrency(calc.appInvestment), color: "text-muted-foreground" },
                         ].map((row) => (
                           <div key={row.label} className={`flex justify-between items-center text-sm py-1.5 border-b border-border/50 ${row.bold ? "font-semibold" : ""}`}>
                             <span className="text-muted-foreground">{row.label}</span>
@@ -482,14 +482,14 @@ export default function ROICalculator() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   className={`mt-4 p-4 rounded-xl flex items-start gap-3 ${
-                    roiPositive ? "bg-green-500/10 border border-green-500/20" : "bg-yellow-500/10 border border-yellow-500/20"
+                    roiPositive ? "bg-foreground/5 border border-foreground/10" : "bg-foreground/5 border border-foreground/10"
                   }`}
                   data-testid="result-verdict"
                 >
                   {roiPositive ? (
-                    <CheckCircle2 size={18} className="text-green-500 flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 size={18} className="text-foreground flex-shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle size={18} className="text-yellow-500 flex-shrink-0 mt-0.5" />
+                    <AlertCircle size={18} className="text-zinc-400 flex-shrink-0 mt-0.5" />
                   )}
                   <p className="text-xs leading-relaxed">
                     {roiPositive

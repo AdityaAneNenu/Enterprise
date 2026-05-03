@@ -167,8 +167,8 @@ function isPast(monday: Date, dayOffset: number): boolean {
 
 const STATUS_CONFIG: Record<SlotStatus, { bg: string; text: string; label: string; clickable: boolean }> = {
   available: {
-    bg: "bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 hover:border-emerald-500/60 cursor-pointer",
-    text: "text-emerald-400",
+    bg: "bg-foreground/60/15 hover:bg-foreground/60/30 border border-emerald-500/30 hover:border-emerald-500/60 cursor-pointer",
+    text: "text-foreground/80",
     label: "Available",
     clickable: true,
   },
@@ -179,8 +179,8 @@ const STATUS_CONFIG: Record<SlotStatus, { bg: string; text: string; label: strin
     clickable: false,
   },
   tentative: {
-    bg: "bg-amber-500/10 border border-amber-500/20",
-    text: "text-amber-500/60",
+    bg: "bg-zinc-500/10 border border-zinc-500/20",
+    text: "text-zinc-400/60",
     label: "Tentative",
     clickable: false,
   },
@@ -191,14 +191,14 @@ const STATUS_CONFIG: Record<SlotStatus, { bg: string; text: string; label: strin
     clickable: false,
   },
   standup: {
-    bg: "bg-blue-500/10 border border-blue-500/20",
-    text: "text-blue-400/60",
+    bg: "bg-zinc-500/10 border border-zinc-500/20",
+    text: "text-zinc-400/60",
     label: "Standup",
     clickable: false,
   },
   offsite: {
-    bg: "bg-purple-500/10 border border-purple-500/20",
-    text: "text-purple-400/60",
+    bg: "bg-zinc-500/10 border border-zinc-500/20",
+    text: "text-zinc-400/60",
     label: "Team Offsite",
     clickable: false,
   },
@@ -247,7 +247,7 @@ function BookingPanel({
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-2">
-          <CheckCircle2 size={18} className="text-emerald-400 flex-shrink-0" />
+          <CheckCircle2 size={18} className="text-foreground/80 flex-shrink-0" />
           <span className="font-semibold text-sm">Slot selected</span>
         </div>
         <button onClick={onClose} className="text-white/30 hover:text-white/70 transition-colors">
@@ -255,8 +255,8 @@ function BookingPanel({
         </button>
       </div>
 
-      <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-4 mb-4">
-        <p className="text-xs text-emerald-400/70 mb-1">Discovery call</p>
+      <div className="rounded-xl bg-foreground/60/10 border border-emerald-500/20 p-4 mb-4">
+        <p className="text-xs text-foreground/80/70 mb-1">Discovery call</p>
         <p className="font-semibold text-sm mb-0.5">{dateStr}</p>
         <p className="text-sm text-muted-foreground">
           {timeStr} – {endStr}{" "}
@@ -273,7 +273,7 @@ function BookingPanel({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           onClick={onClose}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-sm shadow-lg shadow-emerald-500/25"
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-foreground/60 text-black font-bold text-sm shadow-lg shadow-emerald-500/25"
         >
           Request this slot
           <ArrowRight size={14} />
@@ -347,7 +347,7 @@ export default function Availability() {
       {/* ── Hero ── */}
       <section className="pt-32 pb-10 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-emerald-500/5 blur-[100px] rounded-full" />
+          <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-foreground/60/5 blur-[100px] rounded-full" />
           <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-primary/5 blur-[120px] rounded-full" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -366,12 +366,12 @@ export default function Availability() {
 
             {/* Live indicator */}
             <motion.div variants={fadeUp} className="flex items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-foreground/60/10 border border-emerald-500/20">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/60 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground/80" />
                 </span>
-                <span className="text-xs font-semibold text-emerald-400">Live</span>
+                <span className="text-xs font-semibold text-foreground/80">Live</span>
               </div>
               <span className="text-xs text-muted-foreground">
                 Updated {liveTime.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
@@ -431,11 +431,11 @@ export default function Availability() {
                   {/* Legend */}
                   <div className="hidden sm:flex items-center gap-3 text-[10px] text-muted-foreground">
                     <div className="flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-foreground/60/30 border border-emerald-500/50" />
                       Available
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-sm bg-amber-500/20 border border-amber-500/30" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-zinc-500/20 border border-zinc-500/30" />
                       Tentative
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -519,13 +519,13 @@ export default function Availability() {
                               className={`
                                 w-full h-6 rounded-md text-[9px] font-semibold flex items-center justify-center transition-all
                                 ${cfg.bg}
-                                ${isSelected ? "ring-2 ring-emerald-400 ring-offset-1 ring-offset-card !bg-emerald-500/25" : ""}
+                                ${isSelected ? "ring-2 ring-emerald-400 ring-offset-1 ring-offset-card !bg-foreground/60/25" : ""}
                                 ${slot.status === "available" && !pastDay ? "data-cursor-link" : ""}
                               `}
                               data-cursor={cfg.clickable && !pastDay ? "link" : undefined}
                             >
                               {slot.status === "available" && (isHovered || isSelected) ? (
-                                <span className="text-emerald-300">Select</span>
+                                <span className="text-foreground/60">Select</span>
                               ) : slot.label ? (
                                 <span className={cfg.text}>{slot.label}</span>
                               ) : slot.status === "tentative" ? (
@@ -542,8 +542,8 @@ export default function Availability() {
 
               {/* Mobile legend */}
               <div className="flex sm:hidden items-center gap-4 mt-3 text-[10px] text-muted-foreground">
-                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-500/50" />Available</div>
-                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-amber-500/20 border border-amber-500/30" />Tentative</div>
+                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-foreground/60/30 border border-emerald-500/50" />Available</div>
+                <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-zinc-500/20 border border-zinc-500/30" />Tentative</div>
                 <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-white/5 border border-white/10" />Booked</div>
               </div>
             </div>
@@ -564,14 +564,14 @@ export default function Availability() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Open slots</span>
-                    <span className={`text-sm font-bold ${availableCount <= 5 ? "text-rose-400" : availableCount <= 10 ? "text-amber-400" : "text-emerald-400"}`}>
+                    <span className={`text-sm font-bold ${availableCount <= 5 ? "text-foreground/50" : availableCount <= 10 ? "text-zinc-400" : "text-foreground/80"}`}>
                       {availableCount} slots
                     </span>
                   </div>
                   {availableCount <= 8 && (
-                    <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                      <AlertCircle size={13} className="text-amber-400 flex-shrink-0 mt-0.5" />
-                      <p className="text-[11px] text-amber-400/90 leading-relaxed">
+                    <div className="flex items-start gap-2 p-3 rounded-xl bg-zinc-500/10 border border-zinc-500/20">
+                      <AlertCircle size={13} className="text-zinc-400 flex-shrink-0 mt-0.5" />
+                      <p className="text-[11px] text-zinc-400/90 leading-relaxed">
                         {availableCount <= 3
                           ? "Almost fully booked — only a few slots remain this week."
                           : "Filling up fast. Book early to secure your preferred time."}
@@ -590,7 +590,7 @@ export default function Availability() {
                         animate={{ width: `${((55 - availableCount) / 55) * 100}%` }}
                         transition={{ duration: 0.8, ease: "easeOut" as const }}
                         className={`h-full rounded-full ${
-                          availableCount <= 5 ? "bg-rose-500" : availableCount <= 10 ? "bg-amber-500" : "bg-emerald-500"
+                          availableCount <= 5 ? "bg-foreground/40" : availableCount <= 10 ? "bg-zinc-500" : "bg-foreground/60"
                         }`}
                       />
                     </div>
@@ -612,7 +612,7 @@ export default function Availability() {
                         <span className="text-xs font-semibold text-white/20 bg-white/5 px-2 py-0.5 rounded-full">Full</span>
                       ) : (
                         <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                          i === 1 ? "bg-amber-500/20 text-amber-400" : "bg-emerald-500/15 text-emerald-400"
+                          i === 1 ? "bg-zinc-500/20 text-zinc-400" : "bg-foreground/60/15 text-foreground/80"
                         }`}>
                           {m.slots} {m.slots === 1 ? "slot" : "slots"}
                         </span>

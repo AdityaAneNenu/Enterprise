@@ -24,10 +24,10 @@ const phases = [
     label: "Discovery",
     duration: "Week 1",
     icon: Lightbulb,
-    color: "text-amber-400",
-    bg: "bg-amber-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
     border: "border-amber-400/20",
-    accent: "from-amber-400 to-orange-500",
+    accent: "from-zinc-500 to-zinc-700",
     tagline: "We understand before we build.",
     desc: "We spend time understanding your business, your users, and the real problem you need solved — not just the feature list you've written down. This phase often uncovers the most valuable insights.",
     deliverables: [
@@ -44,8 +44,8 @@ const phases = [
     label: "Strategy & Scoping",
     duration: "Week 2",
     icon: FileText,
-    color: "text-blue-400",
-    bg: "bg-blue-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
     border: "border-blue-400/20",
     accent: "from-blue-400 to-indigo-500",
     tagline: "No surprises. Ever.",
@@ -64,8 +64,8 @@ const phases = [
     label: "Design",
     duration: "Weeks 3 – 5",
     icon: Users,
-    color: "text-purple-400",
-    bg: "bg-purple-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
     border: "border-purple-400/20",
     accent: "from-purple-400 to-violet-500",
     tagline: "Design is problem-solving, not decoration.",
@@ -84,8 +84,8 @@ const phases = [
     label: "Build",
     duration: "Weeks 6 – 16",
     icon: Code2,
-    color: "text-green-400",
-    bg: "bg-green-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
     border: "border-green-400/20",
     accent: "from-green-400 to-emerald-500",
     tagline: "Iterative. Transparent. Tested.",
@@ -107,7 +107,7 @@ const phases = [
     color: "text-primary",
     bg: "bg-primary/10",
     border: "border-primary/20",
-    accent: "from-primary to-amber-300",
+    accent: "from-foreground to-muted-foreground",
     tagline: "Smooth go-lives, not stressful ones.",
     desc: "We handle the deployment, run performance audits, set up monitoring and alerting, and stay on-call for 30 days post-launch. The goal is a go-live that feels like a non-event.",
     deliverables: [
@@ -124,8 +124,8 @@ const phases = [
     label: "Handoff & Beyond",
     duration: "Week 19+",
     icon: HeartHandshake,
-    color: "text-rose-400",
-    bg: "bg-rose-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
     border: "border-rose-400/20",
     accent: "from-rose-400 to-pink-500",
     tagline: "You own it. We'll still be here.",
@@ -146,29 +146,29 @@ const principles = [
     icon: MessageSquare,
     title: "No black boxes",
     desc: "You get a Slack channel, weekly demos, and an honest status every Friday. If something slips, you hear about it from us — not when you check in.",
-    color: "text-amber-400",
-    bg: "bg-amber-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Shield,
     title: "Fixed fees only",
     desc: "We don't do hourly billing. You get a number, you agree to it, and that's what you pay. Scope changes are quoted and approved before work starts.",
-    color: "text-blue-400",
-    bg: "bg-blue-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Zap,
     title: "Bias toward shipping",
     desc: "We make decisions quickly and ship working software early. A prototype in users' hands beats a perfect design in Figma every time.",
-    color: "text-green-400",
-    bg: "bg-green-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: CheckCircle2,
     title: "Quality is non-negotiable",
     desc: "Every feature is tested. Every PR is reviewed. We write code we'd be proud to maintain — because we often are the team maintaining it.",
-    color: "text-purple-400",
-    bg: "bg-purple-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
 ];
 
@@ -290,7 +290,7 @@ export default function Process() {
       <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 left-1/3 w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-blue-500/5 blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-foreground/3 blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
@@ -299,7 +299,7 @@ export default function Process() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
               How we turn your idea into{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 a live product
               </span>
             </motion.h1>

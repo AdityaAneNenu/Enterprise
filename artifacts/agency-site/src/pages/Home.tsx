@@ -79,6 +79,25 @@ const team = [
 ];
 
 
+const marqueeItems = ["Strategy", "Design", "Development", "Mobile Apps", "Branding", "Analytics", "SEO", "E-Commerce"];
+
+function MarqueeStrip() {
+  const items = [...marqueeItems, ...marqueeItems];
+  return (
+    <div className="border-y border-border overflow-hidden bg-background select-none" aria-hidden>
+      <div className="flex animate-marquee py-[18px] whitespace-nowrap">
+        {items.map((item, i) => (
+          <span key={i} className="inline-flex items-center gap-4 mx-5 shrink-0">
+            <span className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground/55">{item}</span>
+            <span className="w-[3px] h-[3px] rounded-full bg-foreground/20 shrink-0" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
 function SpotlightCard({
   children,
   className = "",
@@ -175,11 +194,22 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Animated background */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-foreground/4 blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-foreground/3 blur-3xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20" />
+        {/* Dot-grid hero bg */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(ellipse 80% 70% at 0% 50%, transparent 30%, hsl(var(--background)) 85%)",
+            }}
+          />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
@@ -187,7 +217,7 @@ export default function Home() {
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="max-w-4xl"
+            className="max-w-5xl"
           >
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-8">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-xs font-semibold text-primary">
@@ -206,12 +236,19 @@ export default function Home() {
 
             <motion.h1
               variants={fadeUp}
-              className="font-serif text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight mb-6"
+              className="font-serif font-black text-[clamp(2.8rem,8vw,7.5rem)] leading-[0.95] tracking-[-0.02em] mb-8"
             >
               We build{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
+              <span
+                className="italic"
+                style={{
+                  WebkitTextStroke: "1.5px rgba(255,255,255,0.85)",
+                  color: "transparent",
+                } as React.CSSProperties}
+              >
                 digital products
               </span>{" "}
+              <br className="hidden sm:block" />
               that move the needle
             </motion.h1>
 
@@ -219,7 +256,7 @@ export default function Home() {
               variants={fadeUp}
               className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10"
             >
-              Forge Studio partners with ambitious companies to design and engineer web applications, mobile apps, and software platforms. We turn your vision into something people actually want to use.
+              We partner with ambitious companies to design, engineer, and ship digital products people actually love. From concept to production — no fluff, just results.
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
@@ -273,6 +310,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Marquee ticker */}
+      <MarqueeStrip />
+
       {/* Services */}
       <section className="py-24 bg-secondary/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -282,27 +322,29 @@ export default function Home() {
               title="Services built for scale"
               sub="From initial concept to production deployment, we cover every phase of digital product development."
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {services.map((s, i) => (
                 <SpotlightCard
                   key={s.title}
                   variants={fadeUp}
-                  whileHover={{ y: -6 }}
+                  whileHover={{ y: i === 0 ? -3 : -6 }}
                   transition={{ type: "spring", stiffness: 300 }}
-                  className="group p-6 rounded-2xl bg-card border border-border hover:border-foreground/20 hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                  className={`group p-6 rounded-2xl bg-card border border-border hover:border-foreground/20 hover:shadow-2xl transition-all duration-300 cursor-pointer${i === 0 ? " md:col-span-2 flex gap-5 items-start" : ""}`}
                   data-testid={`card-service-${i}`}
                 >
                   <motion.div
                     whileHover={{ scale: 1.15 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center mb-4 text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-200"
+                    className={`flex-shrink-0 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-200${i === 0 ? " w-14 h-14" : " w-10 h-10 mb-4"}`}
                   >
-                    <s.icon size={20} />
+                    <s.icon size={i === 0 ? 26 : 20} />
                   </motion.div>
-                  <h3 className="font-serif text-lg font-semibold mb-2 transition-colors group-hover:text-foreground">{s.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                    Learn more <ChevronRight size={12} />
+                  <div>
+                    <h3 className={`font-serif font-semibold mb-2 transition-colors group-hover:text-foreground${i === 0 ? " text-xl mb-3" : " text-lg"}`}>{s.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                    <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                      Learn more <ChevronRight size={12} />
+                    </div>
                   </div>
                 </SpotlightCard>
               ))}
@@ -389,22 +431,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-24 bg-foreground dark:bg-secondary text-background dark:text-foreground">
+      {/* Stats — bordered panel */}
+      <section className="border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
+            className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border"
           >
             {stats.map((s, i) => (
-              <motion.div key={s.label} variants={fadeUp} className="text-center" data-testid={`stat-${i}`}>
-                <div className="font-serif text-5xl md:text-6xl font-bold text-primary mb-2">
+              <motion.div key={s.label} variants={fadeUp} className="flex flex-col items-center justify-center py-12 px-6 text-center group" data-testid={`stat-${i}`}>
+                <div className="font-serif font-black text-[clamp(3rem,6vw,5.5rem)] leading-none text-foreground mb-3 group-hover:scale-105 transition-transform duration-300 origin-bottom">
                   <AnimatedCounter to={s.value} suffix={s.suffix} />
                 </div>
-                <p className="text-sm font-medium opacity-70">{s.label}</p>
+                <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-muted-foreground/70">{s.label}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -645,7 +687,7 @@ export default function Home() {
                 <motion.button
                   whileHover={{ scale: 1.04, x: 3 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-muted-foreground font-semibold text-sm hover:border-blue-400 hover:text-blue-400 transition-all whitespace-nowrap"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-muted-foreground font-semibold text-sm hover:border-foreground hover:text-foreground transition-all whitespace-nowrap"
                   data-testid="button-tech-stack-teaser"
                 >
                   Explore Stack
@@ -696,14 +738,14 @@ export default function Home() {
             >
               <div className="absolute inset-0 -z-10">
                 <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-primary/10 blur-3xl" />
-                <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-amber-400/5 blur-3xl" />
+                <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-foreground/3 blur-3xl" />
               </div>
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div className="max-w-xl">
                   <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-3">Free Tool</span>
                   <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
                     How much is manual work{" "}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                       costing you?
                     </span>
                   </h2>
@@ -749,7 +791,7 @@ export default function Home() {
             </motion.span>
             <motion.h2 variants={fadeUp} className="font-serif text-4xl md:text-5xl font-bold mb-6">
               Ready to build something{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 great?
               </span>
             </motion.h2>

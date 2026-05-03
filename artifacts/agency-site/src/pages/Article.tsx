@@ -361,7 +361,7 @@ export default function Article() {
                     data-testid="share-copy"
                     className="w-9 h-9 rounded-full bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
                   >
-                    {copied ? <Check size={15} className="text-green-500" /> : <Link2 size={15} />}
+                    {copied ? <Check size={15} className="text-foreground" /> : <Link2 size={15} />}
                   </motion.button>
                 </div>
               </div>

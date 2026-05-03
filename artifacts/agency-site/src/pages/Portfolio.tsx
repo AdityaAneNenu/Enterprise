@@ -48,7 +48,7 @@ const projects = [
     category: "Mobile App",
     desc: "Fleet management and driver coordination app. Processes 1M+ daily GPS events and serves logistics teams across Southeast Asia.",
     tech: ["React Native", "Node.js", "MapBox", "GCP"],
-    gradient: "from-orange-600 to-red-800",
+    gradient: "from-zinc-700 to-zinc-900",
     stats: [{ label: "Daily events", value: "1M+" }, { label: "Countries", value: "8" }],
   },
   {
@@ -97,7 +97,7 @@ export default function Portfolio() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Work that speaks{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 for itself
               </span>
             </motion.h1>

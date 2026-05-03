@@ -31,7 +31,7 @@ const team = [
     role: "Co-founder & CEO",
     bio: "Visionary leader driving the company's strategy and client relationships. Passionate about turning bold ideas into market-ready products.",
     avatar: "SY",
-    gradient: "from-amber-500 to-orange-600",
+    gradient: "from-zinc-700 to-zinc-900",
     twitter: "#",
     linkedin: "#",
   },
@@ -49,7 +49,7 @@ const team = [
     role: "Co-founder & Head of Engineering",
     bio: "Systems engineer who has shipped production software at scale. Leads the team with a focus on quality, speed, and reliability.",
     avatar: "RK",
-    gradient: "from-primary to-amber-400",
+    gradient: "from-zinc-300 to-zinc-600",
     twitter: "#",
     linkedin: "#",
   },
@@ -69,36 +69,36 @@ const values = [
     icon: Zap,
     title: "Bias for shipping",
     desc: "A working product in users' hands beats a perfect product in a Figma file. We move fast without leaving quality behind.",
-    color: "text-amber-400",
-    bg: "bg-amber-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Shield,
     title: "No surprises",
     desc: "Budgets, timelines, and trade-offs are discussed early and often. We never leave clients discovering problems at launch.",
-    color: "text-blue-400",
-    bg: "bg-blue-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Heart,
     title: "Care about the outcome",
     desc: "We're not just building what's in the spec. We're thinking about whether it will actually work for the users who will touch it.",
-    color: "text-rose-400",
-    bg: "bg-rose-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Lightbulb,
     title: "Challenge the brief",
     desc: "If we think you're solving the wrong problem, we'll tell you. Our job is not to be agreeable — it's to make your product succeed.",
-    color: "text-purple-400",
-    bg: "bg-purple-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: Users,
     title: "Small team, full ownership",
     desc: "You work with the people actually building. No account managers, no hand-offs. The engineers you meet in week one ship in week eight.",
-    color: "text-emerald-400",
-    bg: "bg-emerald-400/10",
+    color: "text-zinc-400",
+    bg: "bg-zinc-500/10",
   },
   {
     icon: MessageSquare,
@@ -115,7 +115,7 @@ const milestones = [
     title: "Founded in a spare bedroom",
     body: "Marcus and Sophia left their corporate jobs with two clients, one shared laptop, and a goal: build the agency they always wished they could hire. First project shipped in 6 weeks.",
     tag: "The beginning",
-    accent: "from-amber-500 to-orange-500",
+    accent: "from-zinc-600 to-zinc-800",
   },
   {
     year: "2020",
@@ -157,14 +157,14 @@ const milestones = [
     title: "Named top 10 dev agency by G2",
     body: "Third-party recognition we're proud of, but more meaningful is the stat behind it: 94% of clients have referred at least one other company to us. That's the number we actually care about.",
     tag: "Recognition",
-    accent: "from-amber-500 to-yellow-400",
+    accent: "from-zinc-500 to-zinc-700",
   },
   {
     year: "2026",
     title: "Still 18 people. Still selective.",
     body: "We've had offers to scale to 50+. We've declined them all. The quality of work we produce at this size is impossible to maintain at 3×. We take on 6–8 new clients per year. That's intentional.",
     tag: "Today",
-    accent: "from-amber-400 to-orange-500",
+    accent: "from-zinc-500 to-zinc-800",
     active: true,
   },
 ];
@@ -306,7 +306,7 @@ export default function About() {
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
-          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-purple-500/5 blur-[100px]" />
+          <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-foreground/3 blur-[100px]" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -324,7 +324,7 @@ export default function About() {
             >
               We exist to make
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-300 to-orange-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-muted-foreground to-muted-foreground/60">
                 great software
               </span>
               <br />
@@ -429,7 +429,7 @@ export default function About() {
                     variants={fadeUp}
                     className="flex gap-4 p-5 rounded-xl bg-secondary/50 border border-border"
                   >
-                    <div className="w-1.5 rounded-full bg-gradient-to-b from-primary to-amber-300 flex-shrink-0 mt-1" />
+                    <div className="w-1.5 rounded-full bg-foreground/30 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold mb-1">{p.title}</h4>
                       <p className="text-sm text-muted-foreground">{p.desc}</p>
@@ -600,7 +600,7 @@ export default function About() {
           >
             <motion.h2 variants={fadeUp} className="font-serif text-4xl md:text-5xl font-bold mb-5">
               Sound like the kind of team{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 you want to work with?
               </span>
             </motion.h2>

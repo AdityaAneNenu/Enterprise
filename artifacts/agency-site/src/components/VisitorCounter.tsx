@@ -102,10 +102,10 @@ export default function VisitorCounter({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/8 ${className}`}
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-foreground/15 bg-foreground/5 ${className}`}
           >
             <LiveDot />
-            <span className="text-xs text-emerald-400 font-semibold">
+            <span className="text-xs text-foreground/70 font-semibold">
               <CountText count={count} direction={direction} />
               {" "}{message.replace("{n}", "").trim()}
             </span>
@@ -129,7 +129,7 @@ export default function VisitorCounter({
           <LiveDot />
           <span className="text-xs text-muted-foreground">
             <span className={`font-bold tabular-nums transition-colors ${
-              direction === "up" ? "text-emerald-400" : direction === "down" ? "text-rose-400" : "text-foreground"
+              direction === "up" ? "text-foreground/80" : direction === "down" ? "text-muted-foreground" : "text-foreground"
             }`}>
               <AnimatedCount count={count} />
             </span>
@@ -146,8 +146,8 @@ export default function VisitorCounter({
 function LiveDot() {
   return (
     <span className="relative flex h-2 w-2 flex-shrink-0">
-      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/60 opacity-60" />
+      <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground/80" />
     </span>
   );
 }
@@ -155,7 +155,7 @@ function LiveDot() {
 function CountText({ count, direction }: { count: number; direction: "up" | "down" | null }) {
   return (
     <span className={`font-bold tabular-nums ${
-      direction === "up" ? "text-emerald-400" : direction === "down" ? "text-rose-400" : ""
+      direction === "up" ? "text-foreground/80" : direction === "down" ? "text-muted-foreground" : ""
     }`}>
       <AnimatedCount count={count} />
     </span>

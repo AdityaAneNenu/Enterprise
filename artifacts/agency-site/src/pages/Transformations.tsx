@@ -545,7 +545,7 @@ const transformations: Transformation[] = [
     before: <EcommerceBefore />, after: <EcommerceAfter />,
   },
   {
-    id: "banking", title: "Mobile Banking App", category: "Mobile App", categoryColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    id: "banking", title: "Mobile Banking App", category: "Mobile App", categoryColor: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
     description: "An outdated online banking UI rebuilt as a native-feeling mobile experience. Dense lists became spacious cards, and key actions moved to thumb-reach.",
     problem: "Users required 7+ taps for common tasks. The 2.8-star rating reflected daily frustration with tiny touch targets and buried features.",
     solution: "Core actions brought to thumb-reach within 2 taps. Balance card replaced a wall of numbers. Transactions scannable in under 3 seconds.",
@@ -618,7 +618,7 @@ export default function Transformations() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Design that{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 changes outcomes
               </span>
             </motion.h1>

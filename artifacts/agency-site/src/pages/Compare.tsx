@@ -66,9 +66,9 @@ const rows: Row[] = [
 const categories = [...new Set(rows.map((r) => r.category))];
 
 const statusConfig: Record<Status, { icon: React.ElementType; color: string; bg: string; label: string }> = {
-  yes: { icon: Check, color: "text-green-500", bg: "bg-green-500/10", label: "Yes" },
-  no: { icon: X, color: "text-red-400", bg: "bg-red-500/10", label: "No" },
-  partial: { icon: Minus, color: "text-yellow-400", bg: "bg-yellow-500/10", label: "Partial" },
+  yes: { icon: Check, color: "text-foreground", bg: "bg-foreground/8", label: "Yes" },
+  no: { icon: X, color: "text-muted-foreground", bg: "bg-foreground/5", label: "No" },
+  partial: { icon: Minus, color: "text-zinc-400", bg: "bg-zinc-500/10", label: "Partial" },
   varies: { icon: Minus, color: "text-muted-foreground", bg: "bg-secondary", label: "Varies" },
 };
 
@@ -98,10 +98,10 @@ function StatusCell({ status, note }: { status: Status; note?: string }) {
 }
 
 const highlights = [
-  { icon: DollarSign, title: "2–5x cheaper than in-house", desc: "No salary, benefits, equipment, or office costs. You only pay for delivered work.", color: "bg-green-500/10 text-green-500" },
+  { icon: DollarSign, title: "2–5x cheaper than in-house", desc: "No salary, benefits, equipment, or office costs. You only pay for delivered work.", color: "bg-foreground/8 text-foreground" },
   { icon: Zap, title: "3x faster than hiring", desc: "While competitors spend months recruiting, you're already in production.", color: "bg-primary/10 text-primary" },
-  { icon: Shield, title: "Lower risk than freelancers", desc: "A full team means no single point of failure. Deadlines get met even when life happens.", color: "bg-blue-500/10 text-blue-500" },
-  { icon: Award, title: "Senior expertise on day one", desc: "No ramp-up, no learning on the job. Every person on your project is a specialist.", color: "bg-purple-500/10 text-purple-500" },
+  { icon: Shield, title: "Lower risk than freelancers", desc: "A full team means no single point of failure. Deadlines get met even when life happens.", color: "bg-foreground/5 text-foreground/70" },
+  { icon: Award, title: "Senior expertise on day one", desc: "No ramp-up, no learning on the job. Every person on your project is a specialist.", color: "bg-foreground/5 text-foreground/70" },
 ];
 
 const costComparison = [
@@ -156,7 +156,7 @@ export default function Compare() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Forge Studio vs.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 the alternatives
               </span>
             </motion.h1>

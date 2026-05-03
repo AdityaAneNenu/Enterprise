@@ -362,8 +362,8 @@ function MeetingScheduler() {
         className="text-center py-8"
         data-testid="scheduler-confirmation"
       >
-        <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
-          <CheckCircle2 size={32} className="text-green-500" />
+        <div className="w-16 h-16 rounded-full bg-foreground/10 flex items-center justify-center mx-auto mb-6">
+          <CheckCircle2 size={32} className="text-foreground" />
         </div>
         <h3 className="font-serif text-2xl font-bold mb-2">Call Scheduled!</h3>
         <p className="text-muted-foreground mb-6">
@@ -599,7 +599,7 @@ export default function Contact() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Let's build{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 something together
               </span>
             </motion.h1>

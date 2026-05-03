@@ -42,7 +42,7 @@ export default function NotFound() {
               className="font-serif text-5xl sm:text-6xl font-bold leading-tight mb-4"
             >
               Nothing here.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 Yet.
               </span>
             </motion.h1>

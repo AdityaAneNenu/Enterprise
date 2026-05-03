@@ -82,7 +82,7 @@ export default function ChatWidget() {
           >
             <div className="bg-primary px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-foreground/70 animate-pulse" />
                 <span className="text-primary-foreground text-sm font-semibold">Forge Studio Chat</span>
               </div>
               <button onClick={() => setOpen(false)} className="text-primary-foreground/70 hover:text-primary-foreground" data-testid="button-close-chat" aria-label="Close chat">

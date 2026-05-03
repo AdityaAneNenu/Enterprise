@@ -32,7 +32,7 @@ const categories: FAQCategory[] = [
     id: "pricing",
     label: "Pricing",
     icon: DollarSign,
-    color: "text-green-500 bg-green-500/10",
+    color: "text-zinc-400 bg-zinc-500/10",
     items: [
       {
         q: "How do you price projects?",
@@ -92,7 +92,7 @@ const categories: FAQCategory[] = [
     id: "technical",
     label: "Technical",
     icon: Code2,
-    color: "text-blue-500 bg-blue-500/10",
+    color: "text-zinc-400 bg-zinc-500/10",
     items: [
       {
         q: "What technologies do you build with?",
@@ -120,7 +120,7 @@ const categories: FAQCategory[] = [
     id: "legal",
     label: "Legal & IP",
     icon: Shield,
-    color: "text-purple-500 bg-purple-500/10",
+    color: "text-zinc-400 bg-zinc-500/10",
     items: [
       {
         q: "Who owns the code after the project is done?",
@@ -144,7 +144,7 @@ const categories: FAQCategory[] = [
     id: "postlaunch",
     label: "Post-Launch",
     icon: Wrench,
-    color: "text-orange-500 bg-orange-500/10",
+    color: "text-zinc-400 bg-zinc-500/10",
     items: [
       {
         q: "What support do you provide after launch?",
@@ -286,7 +286,7 @@ export default function FAQ() {
       <section className="pt-32 pb-16 bg-secondary/30 relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 left-1/3 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-foreground/3 blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-3xl">
@@ -295,7 +295,7 @@ export default function FAQ() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Questions we get{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 all the time
               </span>
             </motion.h1>
