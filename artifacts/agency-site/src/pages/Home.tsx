@@ -69,10 +69,10 @@ const stats = [
 ];
 
 const team = [
-  { name: "Alex Morgan", role: "Co-founder & CTO", bio: "Former Google engineer with 12 years building scalable systems. Obsessed with elegant architecture.", initials: "AM", color: "bg-blue-500" },
-  { name: "Sofia Chen", role: "Head of Design", bio: "Previously led design at two YC startups. Believes every pixel is a decision that matters.", initials: "SC", color: "bg-purple-500" },
-  { name: "Marcus Webb", role: "Co-founder & CEO", bio: "Serial entrepreneur who's launched 3 successful products. Helps clients turn ideas into traction.", initials: "MW", color: "bg-primary" },
-  { name: "Priya Nair", role: "Lead Engineer", bio: "Full-stack expert who has shipped products used by millions. Open-source contributor.", initials: "PN", color: "bg-emerald-500" },
+  { name: "Sunayana Yakkala", role: "Co-founder & CEO", bio: "Visionary leader driving the company's strategy and client relationships. Passionate about turning bold ideas into market-ready products.", initials: "SY", color: "bg-purple-500" },
+  { name: "Duggi Venkata Siva Lalitaaditya", role: "Co-founder & CTO", bio: "Full-stack architect with deep expertise in scalable systems and cloud platforms. Obsessed with clean code and elegant solutions.", initials: "DL", color: "bg-blue-500" },
+  { name: "Rohiith Krishnan R", role: "Co-founder & Head of Engineering", bio: "Systems engineer who has shipped production software at scale. Leads the team with a focus on quality, speed, and reliability.", initials: "RK", color: "bg-primary" },
+  { name: "Ganesh Siddhartha Duppala", role: "Co-founder & Head of Design", bio: "Creative force behind the studio's design direction. Crafts interfaces that are beautiful, intuitive, and grounded in user research.", initials: "GD", color: "bg-emerald-500" },
 ];
 
 function SectionTitle({ tag, title, sub }: { tag: string; title: string; sub?: string }) {
