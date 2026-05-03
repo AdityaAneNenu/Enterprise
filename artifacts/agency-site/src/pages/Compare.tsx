@@ -34,7 +34,7 @@ interface Row {
 const rows: Row[] = [
   // Cost
   { category: "Cost", label: "Predictable fixed pricing", forge: "yes", inhouse: "no", freelancer: "partial", forgeNote: "Quoted upfront, no surprises", inhouseNote: "Salary + benefits + equipment vary", freelancerNote: "Rates vary widely by scope" },
-  { category: "Cost", label: "No recruitment/onboarding costs", forge: "yes", inhouse: "no", freelancer: "yes", forgeNote: "Start immediately", inhouseNote: "$15k–$30k avg cost per hire", freelancerNote: "Usually none" },
+  { category: "Cost", label: "No recruitment/onboarding costs", forge: "yes", inhouse: "no", freelancer: "yes", forgeNote: "Start immediately", inhouseNote: "₹12.5L–₹25L avg cost per hire", freelancerNote: "Usually none" },
   { category: "Cost", label: "No benefits or payroll overhead", forge: "yes", inhouse: "no", freelancer: "yes", forgeNote: "Pay for the work, not the headcount", inhouseNote: "+25–40% on top of salary", freelancerNote: "Contractor, no benefits owed" },
   { category: "Cost", label: "Scales down when project ends", forge: "yes", inhouse: "no", freelancer: "partial", forgeNote: "Engagement ends cleanly", inhouseNote: "Headcount reduction is costly", freelancerNote: "Possible, but mid-project exit is risky" },
 
@@ -106,21 +106,21 @@ const highlights = [
 const costComparison = [
   {
     option: "Forge Studio",
-    range: "$15k – $150k",
+    range: "₹12.5L – ₹1.25Cr",
     period: "per project",
     notes: ["Fixed-price engagement", "Full team included", "No hidden costs", "Ends cleanly when done"],
     highlight: true,
   },
   {
     option: "In-House Team",
-    range: "$300k – $700k",
+    range: "₹2.5Cr – ₹5.8Cr",
     period: "per year",
-    notes: ["3–5 engineers min.", "+25–40% benefits overhead", "$15k–30k recruiting cost each", "Ongoing even between projects"],
+    notes: ["3–5 engineers min.", "+25–40% benefits overhead", "₹12.5L–₹25L recruiting cost each", "Ongoing even between projects"],
     highlight: false,
   },
   {
     option: "Freelancers",
-    range: "$50 – $200/hr",
+    range: "₹4,000 – ₹16,500/hr",
     period: "per person",
     notes: ["One skill at a time", "Management burden on you", "IP rights must be negotiated", "High churn risk"],
     highlight: false,

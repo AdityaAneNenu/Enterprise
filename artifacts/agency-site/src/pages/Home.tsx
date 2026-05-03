@@ -105,7 +105,7 @@ const videoTestimonials = [
     role: "CTO",
     company: "TradeSpark",
     quote: "I've worked with four agencies. Forge is the first one where I didn't have to explain things twice. They came in asking better questions than our internal team.",
-    result: "Acquired for $24M, 18 months post-launch",
+    result: "Acquired for ₹200 Cr, 18 months post-launch",
     gradient: "from-emerald-600 to-teal-800",
     avatar: "SK",
     duration: "3:07",

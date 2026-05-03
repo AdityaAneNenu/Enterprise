@@ -56,7 +56,7 @@ const projects = [
     desc: "Premium e-commerce platform for artisan food brands. Custom storefront builder with inventory management and multi-vendor support.",
     tech: ["Next.js", "Shopify API", "Tailwind", "Vercel"],
     gradient: "from-rose-600 to-pink-800",
-    stats: [{ label: "Vendors", value: "120+" }, { label: "GMV", value: "$2M+" }],
+    stats: [{ label: "Vendors", value: "120+" }, { label: "GMV", value: "₹17Cr+" }],
   },
   {
     title: "PulseDesk",

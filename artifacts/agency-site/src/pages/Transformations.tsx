@@ -34,7 +34,7 @@ function DashboardBefore() {
         {/* Metrics row */}
         <div className="flex gap-3 mb-4">
           {[
-            { label: "Total Revenue", value: "$142,800", delta: "+2.1%" },
+            { label: "Total Revenue", value: "₹1,18,52,800", delta: "+2.1%" },
             { label: "Active Users", value: "4,291", delta: "-0.8%" },
             { label: "New Orders", value: "831", delta: "+5.4%" },
             { label: "Support Tickets", value: "124", delta: "+12%" },
@@ -60,11 +60,11 @@ function DashboardBefore() {
             </thead>
             <tbody>
               {[
-                { id: "#10482", cust: "Hartwell Inc.", date: "03/14/25", status: "Completed", amt: "$4,200" },
-                { id: "#10481", cust: "Vance & Sons", date: "03/14/25", status: "Pending", amt: "$1,850" },
-                { id: "#10480", cust: "Kline Partners", date: "03/13/25", status: "Processing", amt: "$9,400" },
-                { id: "#10479", cust: "Odom LLC", date: "03/13/25", status: "Failed", amt: "$640" },
-                { id: "#10478", cust: "Pryor Corp.", date: "03/12/25", status: "Completed", amt: "$2,100" },
+                { id: "#10482", cust: "Hartwell Inc.", date: "03/14/25", status: "Completed", amt: "₹3,48,600" },
+                { id: "#10481", cust: "Vance & Sons", date: "03/14/25", status: "Pending", amt: "₹1,53,550" },
+                { id: "#10480", cust: "Kline Partners", date: "03/13/25", status: "Processing", amt: "₹7,80,200" },
+                { id: "#10479", cust: "Odom LLC", date: "03/13/25", status: "Failed", amt: "₹53,120" },
+                { id: "#10478", cust: "Pryor Corp.", date: "03/12/25", status: "Completed", amt: "₹1,74,300" },
               ].map((r, i) => (
                 <tr key={r.id} className={`border-b border-gray-200 ${i % 2 === 0 ? "" : "bg-gray-50"}`}>
                   <td className="px-3 py-1.5 text-blue-600 underline">{r.id}</td>
@@ -118,7 +118,7 @@ function DashboardAfter() {
           {/* Stat cards */}
           <div className="grid grid-cols-4 gap-3 mb-5">
             {[
-              { label: "Total Revenue", value: "$142.8k", delta: "+2.1%", color: "from-amber-500/20 to-amber-500/5", icon: "💰" },
+              { label: "Total Revenue", value: "₹1.19Cr", delta: "+2.1%", color: "from-amber-500/20 to-amber-500/5", icon: "💰" },
               { label: "Active Users", value: "4,291", delta: "-0.8%", neg: true, color: "from-blue-500/20 to-blue-500/5", icon: "👥" },
               { label: "New Orders", value: "831", delta: "+5.4%", color: "from-emerald-500/20 to-emerald-500/5", icon: "📦" },
               { label: "Tickets", value: "124", delta: "+12%", neg: true, color: "from-red-500/20 to-red-500/5", icon: "🎫" },
@@ -158,9 +158,9 @@ function DashboardAfter() {
           {/* Orders list */}
           <div className="space-y-2">
             {[
-              { id: "#10482", cust: "Hartwell Inc.", status: "Completed", amt: "$4,200", color: "text-emerald-400" },
-              { id: "#10481", cust: "Vance & Sons", status: "Pending", amt: "$1,850", color: "text-amber-400" },
-              { id: "#10480", cust: "Kline Partners", status: "Processing", amt: "$9,400", color: "text-blue-400" },
+              { id: "#10482", cust: "Hartwell Inc.", status: "Completed", amt: "₹3,48,600", color: "text-emerald-400" },
+              { id: "#10481", cust: "Vance & Sons", status: "Pending", amt: "₹1,53,550", color: "text-amber-400" },
+              { id: "#10480", cust: "Kline Partners", status: "Processing", amt: "₹7,80,200", color: "text-blue-400" },
             ].map((r) => (
               <div key={r.id} className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/10 transition-colors">
                 <div className="flex items-center gap-3">
@@ -335,9 +335,9 @@ function EcommerceBefore() {
             <span className="text-blue-600 underline text-xs">847 customer reviews</span>
           </div>
           <div className="border-t border-gray-200 py-2">
-            <span className="text-xs text-gray-500 line-through">$299.99</span>
-            <span className="text-2xl font-bold text-red-600 ml-2">$189.00</span>
-            <span className="text-xs bg-red-100 text-red-600 px-1 ml-2 rounded">You Save: $110.99 (37%)</span>
+            <span className="text-xs text-gray-500 line-through">₹24,899</span>
+            <span className="text-2xl font-bold text-red-600 ml-2">₹15,687</span>
+            <span className="text-xs bg-red-100 text-red-600 px-1 ml-2 rounded">You Save: ₹9,212 (37%)</span>
           </div>
           <div className="text-xs text-green-600 mb-2">✓ In Stock — Ships within 2-3 business days</div>
           <div className="flex gap-2 mb-3">
@@ -349,7 +349,7 @@ function EcommerceBefore() {
           </div>
           <div className="text-[10px] text-gray-500 space-y-0.5">
             <p>• Ships from and sold by MegaShop LLC</p>
-            <p>• FREE Standard Shipping on orders over $35</p>
+            <p>• FREE Standard Shipping on orders over ₹2,900</p>
             <p>• Return within 30 days</p>
             <p>• Product warranty: 1 year manufacturer</p>
           </div>
@@ -421,8 +421,8 @@ function EcommerceAfter() {
 
           <div>
             <div className="flex items-baseline gap-2 mb-3">
-              <span className="font-serif text-2xl font-bold text-white">$189</span>
-              <span className="text-xs text-white/30 line-through">$299</span>
+              <span className="font-serif text-2xl font-bold text-white">₹15,687</span>
+              <span className="text-xs text-white/30 line-through">₹24,899</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">37% off</span>
             </div>
             <button className="w-full py-2.5 rounded-xl bg-white text-black text-xs font-bold mb-2 hover:bg-white/90 transition-colors">
@@ -451,8 +451,8 @@ function MobileAppBefore() {
       {/* Account summary */}
       <div className="bg-white px-4 py-3 border-b border-gray-200">
         <p className="text-[10px] text-gray-500 mb-0.5">Account Balance (Checking •••4521)</p>
-        <p className="text-2xl font-bold text-gray-900 mb-0.5">$12,450.88</p>
-        <p className="text-[10px] text-gray-400">Available: $11,200.00 &nbsp;|&nbsp; Pending: $1,250.88</p>
+        <p className="text-2xl font-bold text-gray-900 mb-0.5">₹10,33,423</p>
+        <p className="text-[10px] text-gray-400">Available: ₹9,29,600 &nbsp;|&nbsp; Pending: ₹1,03,823</p>
       </div>
       {/* Quick actions */}
       <div className="bg-white mt-2 px-4 py-3 border-t border-b border-gray-200">
@@ -473,11 +473,11 @@ function MobileAppBefore() {
           <span className="text-[10px] text-blue-600">View All</span>
         </div>
         {[
-          { name: "Amazon.com", date: "Mar 14", amt: "-$47.99", cat: "Shopping" },
-          { name: "Direct Deposit", date: "Mar 13", amt: "+$2,500.00", cat: "Income" },
-          { name: "Starbucks", date: "Mar 12", amt: "-$6.75", cat: "Food & Drink" },
-          { name: "Netflix", date: "Mar 11", amt: "-$15.99", cat: "Entertainment" },
-          { name: "Shell Gas Sta...", date: "Mar 10", amt: "-$52.40", cat: "Transport" },
+          { name: "Amazon.com", date: "Mar 14", amt: "-₹3,983", cat: "Shopping" },
+          { name: "Direct Deposit", date: "Mar 13", amt: "+₹2,07,500", cat: "Income" },
+          { name: "Starbucks", date: "Mar 12", amt: "-₹560", cat: "Food & Drink" },
+          { name: "Netflix", date: "Mar 11", amt: "-₹1,327", cat: "Entertainment" },
+          { name: "Shell Gas Sta...", date: "Mar 10", amt: "-₹4,349", cat: "Transport" },
         ].map((t) => (
           <div key={t.name} className="flex items-center justify-between px-4 py-2.5 border-b border-gray-100 last:border-0">
             <div className="flex items-center gap-2.5">
@@ -514,7 +514,7 @@ function MobileAppAfter() {
         <div className="absolute top-0 right-0 w-24 h-24 rounded-full bg-white/5 -translate-y-8 translate-x-8" />
         <div className="absolute bottom-0 left-10 w-16 h-16 rounded-full bg-white/5 translate-y-6" />
         <p className="text-[10px] text-white/60 mb-1">Total balance</p>
-        <p className="text-3xl font-bold mb-3">$12,450<span className="text-lg text-white/60">.88</span></p>
+        <p className="text-3xl font-bold mb-3">₹10,33,423<span className="text-lg text-white/60"></span></p>
         <div className="flex items-center gap-2">
           <span className="text-[10px] text-white/60">••••  ••••  ••••  4521</span>
           <span className="ml-auto text-[10px] text-white/60">Checking</span>
@@ -546,10 +546,10 @@ function MobileAppAfter() {
         </div>
         <div className="space-y-2">
           {[
-            { name: "Amazon", icon: "🛍", amt: "-$47.99", sub: "Shopping · Today", c: "bg-blue-500/20" },
-            { name: "Payroll", icon: "💼", amt: "+$2,500", sub: "Income · Yesterday", c: "bg-emerald-500/20", pos: true },
-            { name: "Starbucks", icon: "☕", amt: "-$6.75", sub: "Food · Mar 12", c: "bg-orange-500/20" },
-            { name: "Netflix", icon: "🎬", amt: "-$15.99", sub: "Streaming · Mar 11", c: "bg-red-500/20" },
+            { name: "Amazon", icon: "🛍", amt: "-₹3,983", sub: "Shopping · Today", c: "bg-blue-500/20" },
+            { name: "Payroll", icon: "💼", amt: "+₹2,07,500", sub: "Income · Yesterday", c: "bg-emerald-500/20", pos: true },
+            { name: "Starbucks", icon: "☕", amt: "-₹560", sub: "Food · Mar 12", c: "bg-orange-500/20" },
+            { name: "Netflix", icon: "🎬", amt: "-₹1,327", sub: "Streaming · Mar 11", c: "bg-red-500/20" },
           ].map((t) => (
             <div key={t.name} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/5">
               <div className="flex items-center gap-3">

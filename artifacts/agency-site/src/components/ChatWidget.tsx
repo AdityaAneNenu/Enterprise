@@ -11,7 +11,7 @@ const initialMessages: Message[] = [
 const autoResponses: { keywords: string[]; reply: string }[] = [
   {
     keywords: ["price", "pricing", "cost", "budget", "how much"],
-    reply: "Our projects typically start from $5,000 for smaller websites and scale up based on complexity. We offer free estimates — use the Project Estimator on our Contact page for a quick quote!",
+    reply: "Our projects typically start from ₹4L for smaller websites and scale up based on complexity. We offer free estimates — use the Project Estimator on our Contact page for a quick quote!",
   },
   {
     keywords: ["timeline", "time", "long", "deadline", "when"],

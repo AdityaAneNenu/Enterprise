@@ -35,15 +35,15 @@ const categories: FAQCategory[] = [
     items: [
       {
         q: "How do you price projects?",
-        a: "We price projects as fixed-fee engagements after a scoping call and discovery phase. You'll receive a detailed proposal with a single number — no hourly tracking, no surprise invoices. Pricing is based on scope, complexity, and team composition. Most projects fall between $15,000 and $150,000 depending on size.",
+        a: "We price projects as fixed-fee engagements after a scoping call and discovery phase. You'll receive a detailed proposal with a single number — no hourly tracking, no surprise invoices. Pricing is based on scope, complexity, and team composition. Most projects fall between ₹12.5L and ₹1.25Cr depending on size.",
       },
       {
         q: "Can I see a rough budget range before committing to a discovery phase?",
-        a: "Yes. After a 30-minute intro call, we'll give you a ballpark range — typically a $20k–$30k spread that narrows once we've scoped the work. We won't ask you to sign anything before you know roughly what to expect.",
+        a: "Yes. After a 30-minute intro call, we'll give you a ballpark range — typically a ₹16L–₹25L spread that narrows once we've scoped the work. We won't ask you to sign anything before you know roughly what to expect.",
       },
       {
         q: "Do you offer payment plans?",
-        a: "Our standard structure is 40% upfront, 40% at mid-project milestone, and 20% on delivery. For larger engagements ($50k+) we can structure payments across monthly milestones. We don't offer deferred or post-launch-only payment terms.",
+        a: "Our standard structure is 40% upfront, 40% at mid-project milestone, and 20% on delivery. For larger engagements (₹42L+) we can structure payments across monthly milestones. We don't offer deferred or post-launch-only payment terms.",
       },
       {
         q: "What's included in the quoted price?",
@@ -51,7 +51,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Do you offer retainer arrangements?",
-        a: "Yes. After a project ships, many clients move to a monthly retainer for ongoing development, feature additions, and support. Retainers start at $4,000/month and include a set number of developer and design hours with a dedicated point of contact.",
+        a: "Yes. After a project ships, many clients move to a monthly retainer for ongoing development, feature additions, and support. Retainers start at ₹3.3L/month and include a set number of developer and design hours with a dedicated point of contact.",
       },
     ],
   },
@@ -83,7 +83,7 @@ const categories: FAQCategory[] = [
       },
       {
         q: "Can I start with a small pilot project?",
-        a: "Absolutely — and we encourage it. A focused MVP or a single feature build is a low-risk way to evaluate how we work together before committing to a larger engagement. Many of our best long-term client relationships started with a $15,000–$25,000 pilot.",
+        a: "Absolutely — and we encourage it. A focused MVP or a single feature build is a low-risk way to evaluate how we work together before committing to a larger engagement. Many of our best long-term client relationships started with a ₹12.5L–₹21L pilot.",
       },
     ],
   },

@@ -144,7 +144,7 @@ const milestones = [
   {
     year: "2021",
     title: "First VC-backed client exit",
-    body: "TradeSpark, our second client, was acquired for $24M — 18 months after we shipped v1. The founders credited the engineering foundation as a key factor in due diligence. We learned that code quality has a direct dollar value.",
+    body: "TradeSpark, our second client, was acquired for ₹200 Cr — 18 months after we shipped v1. The founders credited the engineering foundation as a key factor in due diligence. We learned that code quality has a direct monetary value.",
     tag: "First major win",
     accent: "from-emerald-500 to-teal-500",
   },
@@ -157,7 +157,7 @@ const milestones = [
   },
   {
     year: "2023",
-    title: "Crossed $5M in client revenue",
+    title: "Crossed ₹42 Cr in client revenue",
     body: "A milestone we never publicly announced at the time. We reinvested heavily: open-sourced three internal tools, established a quarterly team offsite, and formalised our project guarantee policy.",
     tag: "Scale",
     accent: "from-rose-500 to-pink-500",
@@ -190,7 +190,7 @@ const stats = [
   { value: "7", label: "Years in business", suffix: "" },
   { value: "94", label: "Client referral rate", suffix: "%" },
   { value: "18", label: "Team members", suffix: "" },
-  { value: "$42M", label: "Raised by our clients", suffix: "" },
+  { value: "₹350Cr", label: "Raised by our clients", suffix: "" },
 ];
 
 // ─── Sub-components ───────────────────────────────────────────────────────────

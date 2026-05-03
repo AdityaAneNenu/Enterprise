@@ -44,17 +44,17 @@ const featuresList = [
 ];
 
 const budgetRanges = [
-  { id: "5-15k", label: "$5k – $15k", desc: "Focused MVP" },
-  { id: "15-50k", label: "$15k – $50k", desc: "Full-featured product" },
-  { id: "50-150k", label: "$50k – $150k", desc: "Complex platform" },
-  { id: "150k+", label: "$150k+", desc: "Enterprise build" },
+  { id: "5-15k", label: "₹4L – ₹12.5L", desc: "Focused MVP" },
+  { id: "15-50k", label: "₹12.5L – ₹42L", desc: "Full-featured product" },
+  { id: "50-150k", label: "₹42L – ₹1.25Cr", desc: "Complex platform" },
+  { id: "150k+", label: "₹1.25Cr+", desc: "Enterprise build" },
 ];
 
 const estimateMap: Record<string, { cost: string; timeline: string }> = {
-  "5-15k": { cost: "$8,000 – $14,000", timeline: "4 – 6 weeks" },
-  "15-50k": { cost: "$18,000 – $45,000", timeline: "8 – 14 weeks" },
-  "50-150k": { cost: "$55,000 – $140,000", timeline: "16 – 28 weeks" },
-  "150k+": { cost: "$150,000+", timeline: "6+ months" },
+  "5-15k": { cost: "₹6.5L – ₹11.5L", timeline: "4 – 6 weeks" },
+  "15-50k": { cost: "₹15L – ₹37L", timeline: "8 – 14 weeks" },
+  "50-150k": { cost: "₹46L – ₹1.16Cr", timeline: "16 – 28 weeks" },
+  "150k+": { cost: "₹1.25Cr+", timeline: "6+ months" },
 };
 
 type EstimatorData = {
