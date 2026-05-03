@@ -16,6 +16,7 @@ import FAQ from "@/pages/FAQ";
 import TechStack from "@/pages/TechStack";
 import Transformations from "@/pages/Transformations";
 import About from "@/pages/About";
+import Availability from "@/pages/Availability";
 import ChatWidget from "@/components/ChatWidget";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import CustomCursor from "@/components/CustomCursor";
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/tech-stack" component={TechStack} />
       <Route path="/transformations" component={Transformations} />
       <Route path="/about" component={About} />
+      <Route path="/availability" component={Availability} />
       <Route component={NotFound} />
     </Switch>
   );
