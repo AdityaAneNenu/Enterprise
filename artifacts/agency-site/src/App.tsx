@@ -10,6 +10,8 @@ import Portfolio from "@/pages/Portfolio";
 import Contact from "@/pages/Contact";
 import ROICalculator from "@/pages/ROICalculator";
 import Compare from "@/pages/Compare";
+import Blog from "@/pages/Blog";
+import Article from "@/pages/Article";
 import ChatWidget from "@/components/ChatWidget";
 import AnnouncementBar from "@/components/AnnouncementBar";
 
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/roi-calculator" component={ROICalculator} />
       <Route path="/compare" component={Compare} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/blog/:slug" component={Article} />
       <Route component={NotFound} />
     </Switch>
   );

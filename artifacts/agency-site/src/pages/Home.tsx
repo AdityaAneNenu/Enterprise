@@ -350,6 +350,59 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Blog Teaser */}
+      <section className="py-20 bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={stagger}
+          >
+            <motion.div variants={fadeUp} className="flex items-end justify-between mb-10">
+              <div>
+                <span className="block text-xs font-semibold uppercase tracking-widest text-primary mb-3">From the team</span>
+                <h2 className="font-serif text-3xl md:text-4xl font-bold">Ideas worth reading</h2>
+              </div>
+              <Link href="/blog">
+                <motion.button
+                  whileHover={{ x: 3 }}
+                  className="hidden sm:flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  All articles <ArrowRight size={14} />
+                </motion.button>
+              </Link>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { slug: "custom-software-vs-saas", title: "Custom Software vs. SaaS: How to Know Which One Your Business Actually Needs", category: "Strategy", gradient: "from-purple-700 via-indigo-700 to-blue-800", initials: "SY", color: "bg-purple-500", author: "Sunayana Yakkala", mins: 5 },
+                { slug: "react-performance-patterns", title: "The 5 React Performance Patterns We Use on Every Production App", category: "Engineering", gradient: "from-blue-700 via-cyan-700 to-teal-800", initials: "RK", color: "bg-amber-500", author: "Rohiith Krishnan R", mins: 5 },
+                { slug: "design-system-from-scratch", title: "How We Build a Design System for a New Client in 2 Weeks", category: "Design", gradient: "from-emerald-700 via-teal-700 to-cyan-800", initials: "GD", color: "bg-emerald-500", author: "Ganesh Siddhartha Duppala", mins: 5 },
+              ].map((post) => (
+                <motion.div key={post.slug} variants={fadeUp}>
+                  <Link href={`/blog/${post.slug}`}>
+                    <motion.div whileHover={{ y: -4 }} className="group rounded-2xl overflow-hidden border border-border bg-card cursor-pointer">
+                      <div className={`h-36 bg-gradient-to-br ${post.gradient} flex items-end p-4`}>
+                        <span className="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-semibold">{post.category}</span>
+                      </div>
+                      <div className="p-5">
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className={`w-6 h-6 rounded-full ${post.color} flex items-center justify-center text-white text-[9px] font-bold`}>{post.initials}</div>
+                          <span className="text-xs text-muted-foreground truncate">{post.author}</span>
+                          <span className="ml-auto text-xs text-muted-foreground whitespace-nowrap">{post.mins} min</span>
+                        </div>
+                        <h3 className="font-serif text-sm font-bold leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                      </div>
+                    </motion.div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Comparison Teaser */}
       <section className="py-12 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
