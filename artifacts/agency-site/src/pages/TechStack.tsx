@@ -464,7 +464,7 @@ function DetailPanel({ tech, onClose }: { tech: Tech; onClose: () => void }) {
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 20, scale: 0.97 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="sticky top-24 p-6 rounded-2xl bg-card border border-border shadow-xl overflow-hidden"
+      className="sticky top-[112px] p-6 rounded-2xl bg-card border border-border shadow-xl overflow-hidden"
       data-testid="tech-detail-panel"
     >
       {/* Accent strip */}
@@ -630,7 +630,7 @@ export default function TechStack() {
             </motion.div>
 
             {/* Detail panel */}
-            <div className="xl:sticky xl:top-24">
+            <div className="xl:sticky xl:top-[112px]">
               <AnimatePresence mode="wait">
                 {activeTech ? (
                   <DetailPanel

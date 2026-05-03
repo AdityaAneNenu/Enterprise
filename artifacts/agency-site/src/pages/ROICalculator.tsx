@@ -343,7 +343,7 @@ export default function ROICalculator() {
             </motion.div>
 
             {/* Results */}
-            <div className="space-y-6 lg:sticky lg:top-24">
+            <div className="space-y-6 lg:sticky lg:top-[112px]">
               <motion.div
                 initial="hidden"
                 animate="visible"

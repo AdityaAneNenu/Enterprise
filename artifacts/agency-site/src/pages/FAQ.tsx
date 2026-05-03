@@ -321,7 +321,7 @@ export default function FAQ() {
           <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-10 items-start">
 
             {/* Sidebar nav */}
-            <aside className="hidden lg:block sticky top-24">
+            <aside className="hidden lg:block sticky top-[112px]">
               <nav className="space-y-1" aria-label="FAQ categories">
                 <button
                   onClick={() => { setActiveCategory("all"); setQuery(""); }}

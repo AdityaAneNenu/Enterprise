@@ -101,7 +101,7 @@ export default function Portfolio() {
       </section>
 
       {/* Filter */}
-      <section className="py-10 sticky top-16 z-40 bg-background/80 backdrop-blur-xl border-b border-border">
+      <section className="py-10 sticky top-[104px] z-40 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}

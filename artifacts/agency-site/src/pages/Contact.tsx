@@ -571,8 +571,8 @@ function ContactForm() {
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "hello@forgestudio.io" },
-  { icon: Phone, label: "Phone", value: "+1 (415) 555-0190" },
-  { icon: MapPin, label: "Location", value: "San Francisco, CA" },
+  { icon: Phone, label: "Phone", value: "+91 98765 43210" },
+  { icon: MapPin, label: "Location", value: "Bengaluru, India" },
 ];
 
 export default function Contact() {
@@ -692,7 +692,7 @@ export default function Contact() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                className="p-8 rounded-2xl bg-card border border-border sticky top-24"
+                className="p-8 rounded-2xl bg-card border border-border sticky top-[112px]"
                 data-testid="scheduler-section"
               >
                 <MeetingScheduler />

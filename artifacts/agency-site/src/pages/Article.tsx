@@ -406,7 +406,7 @@ export default function Article() {
             </div>
 
             {/* Sidebar */}
-            <aside className="hidden lg:block sticky top-24 space-y-8">
+            <aside className="hidden lg:block sticky top-[112px] space-y-8">
               {/* Table of contents */}
               {headings.length > 0 && (
                 <div className="p-5 rounded-2xl bg-card border border-border" data-testid="table-of-contents">

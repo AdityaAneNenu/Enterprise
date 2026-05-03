@@ -53,7 +53,7 @@ export default function Blog() {
       </section>
 
       {/* Category filter */}
-      <div className="border-b border-border sticky top-0 z-20 bg-background/80 backdrop-blur-md">
+      <div className="border-b border-border sticky top-[104px] z-20 bg-background/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1 overflow-x-auto py-3 no-scrollbar">
             {allCategories.map((cat) => (
