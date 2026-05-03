@@ -85,7 +85,7 @@ export default function Navbar() {
     <motion.header
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      transition={{ duration: 0.4, ease: "easeOut" as const }}
       className={`transition-all duration-300 ${
         scrolled
           ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-sm"
@@ -155,7 +155,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    transition={{ duration: 0.15, ease: "easeOut" as const }}
                     className="absolute top-full left-0 mt-2 w-52 rounded-xl bg-card border border-border shadow-xl overflow-hidden"
                   >
                     <div className="p-1.5">
@@ -220,7 +220,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
+            transition={{ duration: 0.18, ease: "easeOut" as const }}
             className="md:hidden border-t border-border bg-background backdrop-blur-xl"
           >
             <div className="px-4 py-4 flex flex-col gap-1 max-h-[calc(100vh-104px)] overflow-y-auto">

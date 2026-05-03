@@ -9,7 +9,7 @@ import Seo from "@/components/Seo";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
 };
 
 const stagger = {
@@ -416,7 +416,7 @@ export default function Home() {
                           {/* Pulsing ring */}
                           <motion.div
                             animate={{ scale: [1, 1.35, 1], opacity: [0.4, 0, 0.4] }}
-                            transition={{ repeat: Infinity, duration: 2.2, ease: "easeOut" }}
+                            transition={{ repeat: Infinity, duration: 2.2, ease: "easeOut" as const }}
                             className="absolute inset-0 rounded-full bg-white/30"
                           />
                           {/* Play circle */}

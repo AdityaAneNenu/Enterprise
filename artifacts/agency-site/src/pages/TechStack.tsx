@@ -8,7 +8,7 @@ import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
 
@@ -465,7 +465,7 @@ function DetailPanel({ tech, onClose }: { tech: Tech; onClose: () => void }) {
       initial={{ opacity: 0, x: 20, scale: 0.97 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 20, scale: 0.97 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+      transition={{ duration: 0.25, ease: "easeOut" as const }}
       className="sticky top-[112px] p-6 rounded-2xl bg-card border border-border shadow-xl overflow-hidden"
       data-testid="tech-detail-panel"
     >

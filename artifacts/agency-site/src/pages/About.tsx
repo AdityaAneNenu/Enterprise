@@ -16,7 +16,7 @@ import Footer from "@/components/Footer";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" as const } },
 };
 const stagger = {
   hidden: {},
@@ -232,7 +232,7 @@ function TimelineItem({
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.55, ease: "easeOut", delay: 0.05 }}
+        transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.05 }}
         className={`py-6 pr-8 ${isLeft ? "" : "opacity-0 pointer-events-none"}`}
       >
         {isLeft && <TimelineCard item={item} align="right" />}
@@ -254,7 +254,7 @@ function TimelineItem({
       <motion.div
         initial={{ opacity: 0, x: 30 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.55, ease: "easeOut", delay: 0.05 }}
+        transition={{ duration: 0.55, ease: "easeOut" as const, delay: 0.05 }}
         className={`py-6 pl-8 ${!isLeft ? "" : "opacity-0 pointer-events-none"}`}
       >
         {!isLeft && <TimelineCard item={item} align="left" />}

@@ -9,7 +9,7 @@ import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
 
@@ -684,7 +684,7 @@ export default function Transformations() {
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16, scale: 0.98 }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
+                transition={{ duration: 0.45, ease: "easeOut" as const }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 data-testid={`transformation-${t.id}`}

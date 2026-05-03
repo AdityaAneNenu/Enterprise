@@ -287,7 +287,7 @@ function BookingPanel({
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
 
@@ -588,7 +588,7 @@ export default function Availability() {
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${((55 - availableCount) / 55) * 100}%` }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        transition={{ duration: 0.8, ease: "easeOut" as const }}
                         className={`h-full rounded-full ${
                           availableCount <= 5 ? "bg-rose-500" : availableCount <= 10 ? "bg-amber-500" : "bg-emerald-500"
                         }`}

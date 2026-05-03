@@ -181,7 +181,7 @@ function AnimatedCount({ count }: { count: number }) {
       key={displayCount}
       initial={{ opacity: 0, y: count > displayCount ? -6 : 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
+      transition={{ duration: 0.22, ease: "easeOut" as const }}
       className="inline-block"
     >
       {displayCount}
