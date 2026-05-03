@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Github, Twitter, Linkedin, Instagram, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { TbBrandGithub, TbBrandX, TbBrandLinkedin, TbBrandInstagram, TbMail, TbPhone, TbMapPin, TbArrowUpRight } from "react-icons/tb";
 
 const sitemap = [
   {
@@ -37,16 +37,16 @@ const sitemap = [
 ];
 
 const socials = [
-  { icon: Github, href: "https://github.com/forgestudio", label: "GitHub" },
-  { icon: Twitter, href: "https://twitter.com/forgestudio", label: "Twitter / X" },
-  { icon: Linkedin, href: "https://linkedin.com/company/forgestudio", label: "LinkedIn" },
-  { icon: Instagram, href: "https://instagram.com/forgestudio", label: "Instagram" },
+  { icon: TbBrandGithub, href: "https://github.com/forgestudio", label: "GitHub" },
+  { icon: TbBrandX, href: "https://twitter.com/forgestudio", label: "Twitter / X" },
+  { icon: TbBrandLinkedin, href: "https://linkedin.com/company/forgestudio", label: "LinkedIn" },
+  { icon: TbBrandInstagram, href: "https://instagram.com/forgestudio", label: "Instagram" },
 ];
 
 const contact = [
-  { icon: Mail, value: "hello@forgestudio.io", href: "mailto:hello@forgestudio.io" },
-  { icon: Phone, value: "+91 98765 43210", href: "tel:+919876543210" },
-  { icon: MapPin, value: "Bengaluru, India", href: "https://maps.google.com/?q=Bengaluru,India" },
+  { icon: TbMail, value: "hello@forgestudio.io", href: "mailto:hello@forgestudio.io" },
+  { icon: TbPhone, value: "+91 98765 43210", href: "tel:+919876543210" },
+  { icon: TbMapPin, value: "Bengaluru, India", href: "https://maps.google.com/?q=Bengaluru,India" },
 ];
 
 export default function Footer() {
@@ -93,6 +93,8 @@ export default function Footer() {
                 <motion.a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   whileHover={{ scale: 1.12, y: -2 }}
                   whileTap={{ scale: 0.9 }}
@@ -142,7 +144,7 @@ export default function Footer() {
               href="/contact"
               className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
             >
-              Start a project <ArrowUpRight size={11} />
+              Start a project <TbArrowUpRight size={11} />
             </a>
           </div>
         </div>

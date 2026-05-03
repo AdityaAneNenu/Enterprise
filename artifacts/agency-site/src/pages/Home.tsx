@@ -1,7 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3, Shield, Star, HelpCircle, Layers } from "lucide-react";
+import { ArrowRight, ChevronRight, Star } from "lucide-react";
+import { TbCode, TbDeviceMobile, TbPalette, TbCloud, TbChartBar, TbShieldCheck, TbStack, TbHelp } from "react-icons/tb";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 import VideoTestimonialModal from "@/components/VideoTestimonialModal";
@@ -41,19 +42,19 @@ function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 const services = [
-  { icon: Code2, title: "Web Development", desc: "Scalable web applications built with modern frameworks and best practices.", color: "text-blue-500" },
-  { icon: Smartphone, title: "Mobile Apps", desc: "Native and cross-platform mobile experiences that users love.", color: "text-green-500" },
-  { icon: Palette, title: "UI/UX Design", desc: "Beautiful, intuitive interfaces backed by user research and design systems.", color: "text-purple-500" },
-  { icon: Cloud, title: "Cloud & DevOps", desc: "Reliable infrastructure, CI/CD pipelines, and scalable cloud architecture.", color: "text-primary" },
-  { icon: BarChart3, title: "Data & Analytics", desc: "Custom dashboards and data pipelines that turn information into insight.", color: "text-yellow-500" },
-  { icon: Shield, title: "Security & QA", desc: "Comprehensive testing and security reviews for production-grade software.", color: "text-red-500" },
+  { icon: TbCode, title: "Web Development", desc: "Scalable web applications built with modern frameworks and best practices." },
+  { icon: TbDeviceMobile, title: "Mobile Apps", desc: "Native and cross-platform mobile experiences that users love." },
+  { icon: TbPalette, title: "UI/UX Design", desc: "Beautiful, intuitive interfaces backed by user research and design systems." },
+  { icon: TbCloud, title: "Cloud & DevOps", desc: "Reliable infrastructure, CI/CD pipelines, and scalable cloud architecture." },
+  { icon: TbChartBar, title: "Data & Analytics", desc: "Custom dashboards and data pipelines that turn information into insight." },
+  { icon: TbShieldCheck, title: "Security & QA", desc: "Comprehensive testing and security reviews for production-grade software." },
 ];
 
 const portfolioItems = [
-  { title: "HealthFlow", category: "Web App", desc: "A patient management platform serving 200+ clinics.", gradient: "from-blue-600 to-indigo-800" },
-  { title: "TradeSpark", category: "FinTech", desc: "Real-time trading dashboard with advanced analytics.", gradient: "from-emerald-600 to-teal-800" },
-  { title: "CreatorHub", category: "SaaS", desc: "Content creator monetization platform with 50k+ users.", gradient: "from-purple-600 to-pink-800" },
-  { title: "LogiTrack", category: "Mobile App", desc: "Fleet management app processing 1M+ daily events.", gradient: "from-orange-600 to-red-800" },
+  { title: "HealthFlow", category: "Web App", desc: "A patient management platform serving 200+ clinics.", gradient: "from-zinc-600 to-zinc-900" },
+  { title: "TradeSpark", category: "FinTech", desc: "Real-time trading dashboard with advanced analytics.", gradient: "from-zinc-500 to-zinc-800" },
+  { title: "CreatorHub", category: "SaaS", desc: "Content creator monetization platform with 50k+ users.", gradient: "from-zinc-700 to-zinc-950" },
+  { title: "LogiTrack", category: "Mobile App", desc: "Fleet management app processing 1M+ daily events.", gradient: "from-zinc-600 to-zinc-800" },
 ];
 
 const processSteps = [
@@ -71,10 +72,10 @@ const stats = [
 ];
 
 const team = [
-  { name: "Sunayana Yakkala", role: "Co-founder & CEO", bio: "Visionary leader driving the company's strategy and client relationships. Passionate about turning bold ideas into market-ready products.", initials: "SY", color: "bg-purple-500" },
-  { name: "Duggi Venkata Siva Lalitaaditya", role: "Co-founder & CTO", bio: "Full-stack architect with deep expertise in scalable systems and cloud platforms. Obsessed with clean code and elegant solutions.", initials: "DL", color: "bg-blue-500" },
-  { name: "Rohiith Krishnan R", role: "Co-founder & Head of Engineering", bio: "Systems engineer who has shipped production software at scale. Leads the team with a focus on quality, speed, and reliability.", initials: "RK", color: "bg-primary" },
-  { name: "Ganesh Siddhartha Duppala", role: "Co-founder & Head of Design", bio: "Creative force behind the studio's design direction. Crafts interfaces that are beautiful, intuitive, and grounded in user research.", initials: "GD", color: "bg-emerald-500" },
+  { name: "Sunayana Yakkala", role: "Co-founder & CEO", bio: "Visionary leader driving the company's strategy and client relationships. Passionate about turning bold ideas into market-ready products.", initials: "SY", color: "bg-zinc-600" },
+  { name: "Duggi Venkata Siva Lalitaaditya", role: "Co-founder & CTO", bio: "Full-stack architect with deep expertise in scalable systems and cloud platforms. Obsessed with clean code and elegant solutions.", initials: "DL", color: "bg-zinc-500" },
+  { name: "Rohiith Krishnan R", role: "Co-founder & Head of Engineering", bio: "Systems engineer who has shipped production software at scale. Leads the team with a focus on quality, speed, and reliability.", initials: "RK", color: "bg-zinc-700" },
+  { name: "Ganesh Siddhartha Duppala", role: "Co-founder & Head of Design", bio: "Creative force behind the studio's design direction. Crafts interfaces that are beautiful, intuitive, and grounded in user research.", initials: "GD", color: "bg-zinc-400" },
 ];
 
 function SectionTitle({ tag, title, sub }: { tag: string; title: string; sub?: string }) {
@@ -95,7 +96,7 @@ const videoTestimonials = [
     company: "HealthFlow",
     quote: "Forge Studio didn't just build what we asked for — they pushed back on two features that would have hurt our onboarding. That saved us months.",
     result: "40% reduction in admin time",
-    gradient: "from-blue-600 to-indigo-800",
+    gradient: "from-zinc-700 to-zinc-900",
     avatar: "MW",
     duration: "2:14",
   },
@@ -106,7 +107,7 @@ const videoTestimonials = [
     company: "TradeSpark",
     quote: "I've worked with four agencies. Forge is the first one where I didn't have to explain things twice. They came in asking better questions than our internal team.",
     result: "Acquired for ₹200 Cr, 18 months post-launch",
-    gradient: "from-emerald-600 to-teal-800",
+    gradient: "from-zinc-600 to-zinc-800",
     avatar: "SK",
     duration: "3:07",
   },
@@ -117,7 +118,7 @@ const videoTestimonials = [
     company: "NomadCard",
     quote: "They shipped our v1 in 9 weeks. The code quality was so good our Series A investors specifically called it out in due diligence.",
     result: "180K users in first year",
-    gradient: "from-amber-600 to-orange-700",
+    gradient: "from-zinc-800 to-zinc-950",
     avatar: "JC",
     duration: "2:41",
   },
@@ -138,9 +139,8 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Animated background */}
         <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-purple-500/5 blur-3xl" />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-foreground/4 blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-foreground/3 blur-3xl" />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20" />
         </div>
 
@@ -161,7 +161,7 @@ export default function Home() {
                 Only 2 slots left this quarter
               </div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-foreground/50 animate-pulse" />
                 Next availability: Q3 2026
               </div>
             </motion.div>
@@ -171,7 +171,7 @@ export default function Home() {
               className="font-serif text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight mb-6"
             >
               We build{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-400 to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 digital products
               </span>{" "}
               that move the needle
@@ -215,7 +215,7 @@ export default function Home() {
 
             <motion.div variants={fadeUp} className="flex items-center gap-6 mt-12 pt-8 border-t border-border">
               <div className="flex -space-x-2">
-                {["bg-blue-500", "bg-purple-500", "bg-primary", "bg-emerald-500"].map((c, i) => (
+                {["bg-zinc-600", "bg-zinc-500", "bg-zinc-700", "bg-zinc-400"].map((c, i) => (
                   <div key={i} className={`w-8 h-8 rounded-full ${c} border-2 border-background flex items-center justify-center text-white text-xs font-bold`}>
                     {["A", "S", "M", "P"][i]}
                   </div>
@@ -251,9 +251,13 @@ export default function Home() {
                   className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/40 hover:shadow-xl transition-all duration-300 cursor-pointer"
                   data-testid={`card-service-${i}`}
                 >
-                  <div className={`w-10 h-10 rounded-xl bg-secondary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${s.color}`}>
+                  <motion.div
+                    whileHover={{ scale: 1.15 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center mb-4 text-muted-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-200"
+                  >
                     <s.icon size={20} />
-                  </div>
+                  </motion.div>
                   <h3 className="font-serif text-lg font-semibold mb-2">{s.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
                   <div className="mt-4 flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
@@ -526,9 +530,9 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { slug: "custom-software-vs-saas", title: "Custom Software vs. SaaS: How to Know Which One Your Business Actually Needs", category: "Strategy", gradient: "from-purple-700 via-indigo-700 to-blue-800", initials: "SY", color: "bg-purple-500", author: "Sunayana Yakkala", mins: 5 },
-                { slug: "react-performance-patterns", title: "The 5 React Performance Patterns We Use on Every Production App", category: "Engineering", gradient: "from-blue-700 via-cyan-700 to-teal-800", initials: "RK", color: "bg-amber-500", author: "Rohiith Krishnan R", mins: 5 },
-                { slug: "design-system-from-scratch", title: "How We Build a Design System for a New Client in 2 Weeks", category: "Design", gradient: "from-emerald-700 via-teal-700 to-cyan-800", initials: "GD", color: "bg-emerald-500", author: "Ganesh Siddhartha Duppala", mins: 5 },
+                { slug: "custom-software-vs-saas", title: "Custom Software vs. SaaS: How to Know Which One Your Business Actually Needs", category: "Strategy", gradient: "from-zinc-700 to-zinc-900", initials: "SY", color: "bg-zinc-600", author: "Sunayana Yakkala", mins: 5 },
+                { slug: "react-performance-patterns", title: "The 5 React Performance Patterns We Use on Every Production App", category: "Engineering", gradient: "from-zinc-600 to-zinc-800", initials: "RK", color: "bg-zinc-500", author: "Rohiith Krishnan R", mins: 5 },
+                { slug: "design-system-from-scratch", title: "How We Build a Design System for a New Client in 2 Weeks", category: "Design", gradient: "from-zinc-800 to-zinc-950", initials: "GD", color: "bg-zinc-700", author: "Ganesh Siddhartha Duppala", mins: 5 },
               ].map((post) => (
                 <motion.div key={post.slug} variants={fadeUp}>
                   <Link href={`/blog/${post.slug}`}>
@@ -564,8 +568,8 @@ export default function Home() {
           >
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7 rounded-2xl bg-card border border-border">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <BarChart3 size={20} className="text-primary" />
+                <div className="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0">
+                  <TbChartBar size={20} className="text-muted-foreground" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-base mb-1">Forge Studio vs. In-House vs. Freelancer</h3>
@@ -588,8 +592,8 @@ export default function Home() {
             {/* Tech stack teaser */}
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7 rounded-2xl bg-card border border-border">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                  <Layers size={20} className="text-blue-400" />
+                <div className="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0">
+                  <TbStack size={20} className="text-muted-foreground" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-base mb-1">Our tech stack</h3>
@@ -612,8 +616,8 @@ export default function Home() {
             {/* FAQ teaser */}
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7 rounded-2xl bg-card border border-border">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
-                  <HelpCircle size={20} className="text-purple-500" />
+                <div className="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0">
+                  <TbHelp size={20} className="text-muted-foreground" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-base mb-1">Frequently asked questions</h3>

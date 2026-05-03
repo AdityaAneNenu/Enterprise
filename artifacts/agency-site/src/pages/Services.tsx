@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { TbCode, TbDeviceMobile, TbPalette, TbCloud, TbChartBar, TbShieldCheck, TbCircleCheck } from "react-icons/tb";
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
@@ -18,56 +19,44 @@ const stagger = {
 
 const services = [
   {
-    icon: Code2,
+    icon: TbCode,
     title: "Web Development",
     tagline: "Modern, fast, and maintainable",
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
     desc: "We build web applications that scale from day one. Our engineering team uses modern frameworks and battle-tested patterns to deliver software you won't need to rewrite in two years.",
     features: ["React, Next.js, TypeScript", "API design and integration", "Performance optimization", "Accessible, semantic markup", "SEO best practices"],
   },
   {
-    icon: Smartphone,
+    icon: TbDeviceMobile,
     title: "Mobile Apps",
     tagline: "Native experiences, cross-platform reach",
-    color: "text-green-500",
-    bg: "bg-green-500/10",
     desc: "From iOS and Android to React Native and Expo, we build mobile apps that feel at home on every device. We care about performance, gestures, and the small details that make apps delightful.",
     features: ["iOS & Android native", "React Native / Expo", "Push notifications", "Offline-first architecture", "App Store submissions"],
   },
   {
-    icon: Palette,
+    icon: TbPalette,
     title: "UI/UX Design",
     tagline: "Design that solves real problems",
-    color: "text-purple-500",
-    bg: "bg-purple-500/10",
     desc: "Great design is invisible. We create interfaces that guide users naturally toward their goals, backed by research and refined through iteration. Every pixel is intentional.",
     features: ["User research & interviews", "Wireframing & prototyping", "Design systems", "Usability testing", "Handoff-ready Figma files"],
   },
   {
-    icon: Cloud,
+    icon: TbCloud,
     title: "Cloud & DevOps",
     tagline: "Infrastructure that lets you sleep",
-    color: "text-primary",
-    bg: "bg-primary/10",
     desc: "Reliable, observable, and easy to manage. We set up cloud infrastructure, CI/CD pipelines, and monitoring that give you confidence every time you ship.",
     features: ["AWS, GCP, Vercel, Railway", "CI/CD pipelines", "Docker & containerization", "Monitoring & alerting", "Cost optimization"],
   },
   {
-    icon: BarChart3,
+    icon: TbChartBar,
     title: "Data & Analytics",
     tagline: "From raw data to clear decisions",
-    color: "text-yellow-500",
-    bg: "bg-yellow-500/10",
     desc: "We design and build data pipelines, custom dashboards, and reporting systems that surface the metrics that matter. No more export-to-spreadsheet workflows.",
     features: ["Custom dashboards", "ETL pipelines", "PostgreSQL, BigQuery", "Real-time analytics", "Business intelligence integrations"],
   },
   {
-    icon: Shield,
+    icon: TbShieldCheck,
     title: "Security & QA",
     tagline: "Ship with confidence",
-    color: "text-red-500",
-    bg: "bg-red-500/10",
     desc: "Bugs in production are expensive. Our QA process — automated testing, code reviews, and security audits — catches issues before they reach your users.",
     features: ["Automated test suites", "End-to-end testing", "Security audits", "Performance profiling", "Accessibility reviews"],
   },
@@ -109,7 +98,7 @@ export default function Services() {
             </motion.span>
             <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Everything you need to{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-muted-foreground">
                 ship great software
               </span>
             </motion.h1>
@@ -139,10 +128,14 @@ export default function Services() {
               >
                 <div className="flex flex-col md:flex-row gap-8">
                   <div className="md:w-1/2">
-                    <div className={`w-12 h-12 rounded-xl ${s.bg} flex items-center justify-center mb-5 ${s.color}`}>
+                    <motion.div
+                      whileHover={{ scale: 1.15, rotate: 6 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center mb-5 text-muted-foreground hover:bg-foreground hover:text-background transition-all duration-200 cursor-pointer"
+                    >
                       <s.icon size={24} />
-                    </div>
-                    <p className={`text-xs font-semibold uppercase tracking-widest mb-2 ${s.color}`}>{s.tagline}</p>
+                    </motion.div>
+                    <p className="text-xs font-semibold uppercase tracking-widest mb-2 text-muted-foreground">{s.tagline}</p>
                     <h2 className="font-serif text-2xl font-bold mb-4">{s.title}</h2>
                     <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
                   </div>
@@ -151,7 +144,7 @@ export default function Services() {
                     <ul className="space-y-3">
                       {s.features.map((f) => (
                         <li key={f} className="flex items-center gap-3 text-sm">
-                          <CheckCircle2 size={16} className={s.color} />
+                          <TbCircleCheck size={16} className="text-foreground" />
                           <span>{f}</span>
                         </li>
                       ))}
