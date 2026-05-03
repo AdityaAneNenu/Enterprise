@@ -37,16 +37,16 @@ const sitemap = [
 ];
 
 const socials = [
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Twitter, href: "#", label: "Twitter / X" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Github, href: "https://github.com/forgestudio", label: "GitHub" },
+  { icon: Twitter, href: "https://twitter.com/forgestudio", label: "Twitter / X" },
+  { icon: Linkedin, href: "https://linkedin.com/company/forgestudio", label: "LinkedIn" },
+  { icon: Instagram, href: "https://instagram.com/forgestudio", label: "Instagram" },
 ];
 
 const contact = [
   { icon: Mail, value: "hello@forgestudio.io", href: "mailto:hello@forgestudio.io" },
   { icon: Phone, value: "+91 98765 43210", href: "tel:+919876543210" },
-  { icon: MapPin, value: "Bengaluru, India", href: "#" },
+  { icon: MapPin, value: "Bengaluru, India", href: "https://maps.google.com/?q=Bengaluru,India" },
 ];
 
 export default function Footer() {

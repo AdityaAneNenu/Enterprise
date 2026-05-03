@@ -85,7 +85,7 @@ export default function ChatWidget() {
                 <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse" />
                 <span className="text-primary-foreground text-sm font-semibold">Forge Studio Chat</span>
               </div>
-              <button onClick={() => setOpen(false)} className="text-primary-foreground/70 hover:text-primary-foreground" data-testid="button-close-chat">
+              <button onClick={() => setOpen(false)} className="text-primary-foreground/70 hover:text-primary-foreground" data-testid="button-close-chat" aria-label="Close chat">
                 <X size={16} />
               </button>
             </div>

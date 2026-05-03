@@ -206,6 +206,8 @@ export default function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
               data-testid="button-menu-toggle"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
