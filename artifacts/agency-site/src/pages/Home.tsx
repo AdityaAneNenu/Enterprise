@@ -41,6 +41,36 @@ function AnimatedCounter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
+const CYCLED_PHRASES = ["digital products", "mobile apps", "SaaS products", "e-commerce stores"];
+
+function useTypewriter(phrases: string[], typingMs = 62, deletingMs = 32, pauseMs = 2400) {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [displayed, setDisplayed] = useState(phrases[0]);
+  const [phase, setPhase] = useState<"typing" | "pausing" | "deleting">("pausing");
+
+  useEffect(() => {
+    const target = phrases[phraseIdx];
+    if (phase === "pausing") {
+      const t = setTimeout(() => setPhase("deleting"), pauseMs);
+      return () => clearTimeout(t);
+    }
+    if (phase === "deleting") {
+      if (displayed.length === 0) {
+        setPhraseIdx((i) => (i + 1) % phrases.length);
+        setPhase("typing");
+        return;
+      }
+      const t = setTimeout(() => setDisplayed((d) => d.slice(0, -1)), deletingMs);
+      return () => clearTimeout(t);
+    }
+    if (displayed === target) { setPhase("pausing"); return; }
+    const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), typingMs);
+    return () => clearTimeout(t);
+  }, [displayed, phase, phraseIdx, phrases, typingMs, deletingMs, pauseMs]);
+
+  return displayed;
+}
+
 const services = [
   { icon: TbCode, title: "Web Development", desc: "Scalable web applications built with modern frameworks and best practices." },
   { icon: TbDeviceMobile, title: "Mobile Apps", desc: "Native and cross-platform mobile experiences that users love." },
@@ -134,13 +164,11 @@ function SpotlightCard({
 function SectionTitle({ tag, title, sub }: { tag: string; title: string; sub?: string }) {
   return (
     <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto mb-14">
-      <div className="inline-flex items-center gap-3 mb-4">
-        <span className="w-6 h-px bg-foreground/25" />
-        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{tag}</span>
-        <span className="w-6 h-px bg-foreground/25" />
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-5">
+        {tag}
       </div>
-      <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">{title}</h2>
-      {sub && <p className="text-muted-foreground leading-relaxed">{sub}</p>}
+      <h2 className="font-serif text-3xl md:text-[2.75rem] font-bold text-foreground leading-tight tracking-tight text-balance mb-4">{title}</h2>
+      {sub && <p className="text-muted-foreground leading-relaxed text-balance">{sub}</p>}
     </motion.div>
   );
 }
@@ -183,6 +211,7 @@ const videoTestimonials = [
 
 export default function Home() {
   const [activeVideo, setActiveVideo] = useState<(typeof videoTestimonials)[0] | null>(null);
+  const typedPhrase = useTypewriter(CYCLED_PHRASES);
 
   return (
     <div className="min-h-screen bg-background">
@@ -219,17 +248,17 @@ export default function Home() {
             variants={stagger}
             className="max-w-5xl"
           >
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-xs font-semibold text-primary">
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2 mb-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] font-semibold text-foreground/80">
                 <motion.span
-                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                  transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
-                  className="w-1.5 h-1.5 rounded-full bg-primary block"
+                  animate={{ opacity: [1, 0.3, 1] }}
+                  transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
+                  className="w-1.5 h-1.5 rounded-full bg-foreground/70 block shrink-0"
                 />
                 Only 2 slots left this quarter
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-foreground/50 animate-pulse" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] text-muted-foreground">
+                <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
                 Next availability: Q3 2026
               </div>
             </motion.div>
@@ -246,8 +275,14 @@ export default function Home() {
                   color: "transparent",
                 } as React.CSSProperties}
               >
-                digital products
-              </span>{" "}
+                {typedPhrase}
+              </span>
+              <motion.span
+                animate={{ opacity: [1, 1, 0, 0] }}
+                transition={{ repeat: Infinity, duration: 1, ease: "linear", times: [0, 0.48, 0.5, 1] }}
+                className="inline-block w-[0.06em] h-[0.82em] bg-foreground/50 ml-[0.08em] -mb-[0.05em] align-middle"
+                aria-hidden
+              />
               <br className="hidden sm:block" />
               that move the needle
             </motion.h1>
@@ -314,7 +349,7 @@ export default function Home() {
       <MarqueeStrip />
 
       {/* Services */}
-      <section className="py-24 bg-secondary/30">
+      <section className="py-24 relative overflow-hidden" style={{ backgroundColor: "hsl(var(--secondary) / 0.25)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <SectionTitle
@@ -402,7 +437,14 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section className="py-24 bg-secondary/30">
+      <section className="py-24 border-y border-border relative overflow-hidden">
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            backgroundImage: "linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
             <SectionTitle
@@ -410,19 +452,19 @@ export default function Home() {
               title="A process that delivers"
               sub="Four clear stages. No surprises, no scope creep. Just a reliable path from idea to launch."
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {processSteps.map((step, i) => (
                 <motion.div
                   key={step.step}
                   variants={fadeUp}
-                  className="relative p-6 rounded-2xl bg-card border border-border"
+                  className="relative p-6 rounded-xl bg-card/80 backdrop-blur-sm border border-border hover:border-foreground/20 hover:shadow-lg transition-all duration-300"
                   data-testid={`card-process-${i}`}
                 >
-                  <div className="text-5xl font-serif font-bold text-primary/20 mb-4">{step.step}</div>
-                  <h3 className="font-serif text-lg font-semibold mb-2">{step.title}</h3>
+                  <div className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-xs font-bold text-muted-foreground mb-5 font-mono">{step.step}</div>
+                  <h3 className="font-serif text-lg font-semibold mb-2 tracking-tight">{step.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
                   {i < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-px bg-border" />
+                    <div className="hidden lg:block absolute -right-3 top-10 w-6 h-px bg-border" />
                   )}
                 </motion.div>
               ))}
