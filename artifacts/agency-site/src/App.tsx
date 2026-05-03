@@ -13,6 +13,7 @@ import Compare from "@/pages/Compare";
 import Blog from "@/pages/Blog";
 import Article from "@/pages/Article";
 import FAQ from "@/pages/FAQ";
+import TechStack from "@/pages/TechStack";
 import ChatWidget from "@/components/ChatWidget";
 import AnnouncementBar from "@/components/AnnouncementBar";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={Article} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/tech-stack" component={TechStack} />
       <Route component={NotFound} />
     </Switch>
   );
