@@ -10,11 +10,7 @@ import { articles, getReadTime, getRelatedArticles } from "@/data/articles";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb, makeBlogPosting } from "@/lib/seo-helpers";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
+import { fadeUp, stagger } from "@/lib/motion";
 
 // ─── Markdown-like renderer ──────────────────────────────────────────────────
 

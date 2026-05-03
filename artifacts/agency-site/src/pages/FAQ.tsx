@@ -9,11 +9,7 @@ import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb, makeFaqSchema } from "@/lib/seo-helpers";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
+import { fadeUp, stagger } from "@/lib/motion";
 
 interface FAQItem {
   q: string;

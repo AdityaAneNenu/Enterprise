@@ -5,16 +5,7 @@ import { Link } from "wouter";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb } from "@/lib/seo-helpers";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+import { fadeUp, stagger } from "@/lib/motion";
 
 const categories = ["All", "Web App", "Mobile App", "FinTech", "SaaS", "E-commerce"];
 

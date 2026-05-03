@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import { fadeUp, stagger } from "@/lib/motion";
 
 // ─── Types & constants ────────────────────────────────────────────────────────
 
@@ -284,12 +285,6 @@ function BookingPanel({
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
 
 export default function Availability() {
   const [currentWeek, setCurrentWeek] = useState<Date>(() => getMondayOfWeek(new Date()));

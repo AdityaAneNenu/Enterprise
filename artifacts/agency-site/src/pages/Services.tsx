@@ -6,16 +6,7 @@ import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb, makeServiceSchema } from "@/lib/seo-helpers";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+import { fadeUp, stagger } from "@/lib/motion";
 
 const services = [
   {

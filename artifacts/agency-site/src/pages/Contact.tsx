@@ -9,15 +9,7 @@ import VisitorCounter from "@/components/VisitorCounter";
 import Seo from "@/components/Seo";
 import { makeBreadcrumb } from "@/lib/seo-helpers";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
+import { fadeUp, stagger } from "@/lib/motion";
 
 // ─── Project Estimator ───────────────────────────────────────────────────────
 

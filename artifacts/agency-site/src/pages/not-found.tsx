@@ -4,11 +4,7 @@ import { ArrowLeft, Home, Search } from "lucide-react";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
+import { fadeUp, stagger } from "@/lib/motion";
 
 const suggestions = [
   { label: "View our work", href: "/portfolio" },

@@ -13,15 +13,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Footer from "@/components/Footer";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" as const } },
-};
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+import { fadeUp, stagger } from "@/lib/motion";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
