@@ -19,9 +19,10 @@ const stagger = {
 };
 
 function formatCurrency(n: number) {
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `$${(n / 1_000).toFixed(0)}k`;
-  return `$${n.toFixed(0)}`;
+  if (n >= 10_000_000) return `₹${(n / 10_000_000).toFixed(1)}Cr`;
+  if (n >= 100_000) return `₹${(n / 100_000).toFixed(1)}L`;
+  if (n >= 1_000) return `₹${(n / 1_000).toFixed(0)}K`;
+  return `₹${n.toFixed(0)}`;
 }
 
 function Slider({
@@ -141,8 +142,8 @@ const industryMultipliers: Record<Industry, { label: string; multiplier: number 
 export default function ROICalculator() {
   const [employees, setEmployees] = useState(20);
   const [hoursPerWeek, setHoursPerWeek] = useState(10);
-  const [hourlyRate, setHourlyRate] = useState(35);
-  const [toolCosts, setToolCosts] = useState(500);
+  const [hourlyRate, setHourlyRate] = useState(2500);
+  const [toolCosts, setToolCosts] = useState(40000);
   const [industry, setIndustry] = useState<Industry>("tech");
   const [showBreakdown, setShowBreakdown] = useState(false);
 
@@ -299,11 +300,11 @@ export default function ROICalculator() {
                   <Slider
                     label="Average employee hourly rate"
                     value={hourlyRate}
-                    min={10}
-                    max={150}
-                    step={5}
+                    min={500}
+                    max={12000}
+                    step={100}
                     onChange={setHourlyRate}
-                    format={(v) => `$${v}/hr`}
+                    format={(v) => `₹${v.toLocaleString("en-IN")}/hr`}
                     hint="Include salary, benefits, and overhead (typically 1.3–1.5x salary)"
                     testId="slider-hourly-rate"
                   />
@@ -311,10 +312,10 @@ export default function ROICalculator() {
                     label="Current software & tool costs"
                     value={toolCosts}
                     min={0}
-                    max={10000}
-                    step={100}
+                    max={800000}
+                    step={5000}
                     onChange={setToolCosts}
-                    format={(v) => `$${v}/mo`}
+                    format={(v) => v >= 100000 ? `₹${(v/100000).toFixed(1)}L/mo` : `₹${(v/1000).toFixed(0)}K/mo`}
                     hint="Monthly subscriptions you could consolidate into one custom platform"
                     testId="slider-tool-costs"
                   />
@@ -360,8 +361,8 @@ export default function ROICalculator() {
                     onClick={() => {
                       setEmployees(20);
                       setHoursPerWeek(10);
-                      setHourlyRate(35);
-                      setToolCosts(500);
+                      setHourlyRate(2500);
+                      setToolCosts(40000);
                       setIndustry("tech");
                     }}
                     className="p-2 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"

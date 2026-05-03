@@ -358,13 +358,17 @@ export default function About() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border"
+            className="grid grid-cols-2 md:grid-cols-4"
           >
-            {stats.map((s) => (
+            {stats.map((s, i) => (
               <motion.div
                 key={s.label}
                 variants={fadeUp}
-                className="py-10 px-8 text-center"
+                className={`py-10 px-8 text-center border-border ${
+                  i % 2 !== 0 ? "border-l" : ""
+                } ${
+                  i >= 2 ? "border-t md:border-t-0" : ""
+                } md:border-l md:first:border-l-0`}
               >
                 <div className="font-serif text-4xl font-bold text-primary mb-1">
                   {s.value}{s.suffix}

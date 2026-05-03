@@ -294,9 +294,10 @@ export default function Compare() {
             </motion.div>
 
             {/* Table */}
-            <motion.div variants={fadeUp} className="rounded-2xl border border-border overflow-hidden bg-card">
+            <motion.div variants={fadeUp} className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0 rounded-2xl">
+            <div className="min-w-[560px] rounded-2xl border border-border overflow-hidden bg-card">
               {/* Header */}
-              <div className="grid grid-cols-[1fr_120px_120px_120px] md:grid-cols-[1fr_160px_160px_160px] bg-secondary/50 border-b border-border">
+              <div className="grid grid-cols-[1fr_130px_130px_130px] bg-secondary/50 border-b border-border">
                 <div className="p-4 text-sm font-semibold text-muted-foreground">Feature</div>
                 <div className="p-4 text-center">
                   <div className="flex flex-col items-center gap-1">
@@ -335,7 +336,7 @@ export default function Compare() {
                       </div>
                     )}
                     <div
-                      className={`grid grid-cols-[1fr_120px_120px_120px] md:grid-cols-[1fr_160px_160px_160px] border-b border-border/50 last:border-0 hover:bg-secondary/20 transition-colors ${
+                      className={`grid grid-cols-[1fr_130px_130px_130px] border-b border-border/50 last:border-0 hover:bg-secondary/20 transition-colors ${
                         i % 2 === 0 ? "" : "bg-secondary/5"
                       }`}
                       data-testid={`row-${i}`}
@@ -354,6 +355,7 @@ export default function Compare() {
                   </motion.div>
                 );
               })}
+            </div>
             </motion.div>
 
             {/* Legend */}
