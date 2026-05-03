@@ -257,7 +257,7 @@ function BookingPanel({
       </div>
 
       <div className="rounded-xl bg-secondary/50 border border-zinc-500/20 p-4 mb-4">
-        <p className="text-xs text-foreground/80/70 mb-1">Discovery call</p>
+        <p className="text-xs text-muted-foreground mb-1">Discovery call</p>
         <p className="font-semibold text-sm mb-0.5">{dateStr}</p>
         <p className="text-sm text-muted-foreground">
           {timeStr} – {endStr}{" "}
