@@ -16,6 +16,7 @@ const sitemap = [
   {
     title: "Tools",
     links: [
+      { label: "Our Process", href: "/process" },
       { label: "ROI Calculator", href: "/roi-calculator" },
       { label: "Compare Us", href: "/compare" },
       { label: "Tech Stack", href: "/tech-stack" },

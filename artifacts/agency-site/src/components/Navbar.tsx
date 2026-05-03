@@ -13,6 +13,7 @@ const primaryLinks = [
 ];
 
 const moreLinks = [
+  { label: "Our Process", href: "/process" },
   { label: "Availability", href: "/availability" },
   { label: "Before & After", href: "/transformations" },
   { label: "Tech Stack", href: "/tech-stack" },
