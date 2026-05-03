@@ -107,9 +107,19 @@ export default function Home() {
             variants={stagger}
             className="max-w-4xl"
           >
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-              Available for new projects in Q3 2026
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3 mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-xs font-semibold text-primary">
+                <motion.span
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                  className="w-1.5 h-1.5 rounded-full bg-primary block"
+                />
+                Only 2 slots left this quarter
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                Next availability: Q3 2026
+              </div>
             </motion.div>
 
             <motion.h1

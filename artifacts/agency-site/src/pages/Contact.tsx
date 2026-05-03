@@ -596,9 +596,31 @@ export default function Contact() {
                 something together
               </span>
             </motion.h1>
-            <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-xl">
+            <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-xl mb-8">
               Whether you have a clear spec or just an idea on a napkin — we'd love to hear about it. No pitch, no pressure.
             </motion.p>
+            {/* Slot urgency indicator */}
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-4 p-4 pr-6 rounded-2xl bg-card border border-border">
+              {/* Slot blocks */}
+              <div className="flex items-center gap-1.5">
+                {[...Array(4)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: i * 0.08 }}
+                    className={`w-5 h-5 rounded-md ${i < 2 ? "bg-primary" : "bg-secondary border border-border"}`}
+                    title={i < 2 ? "Slot taken" : "Slot available"}
+                  />
+                ))}
+              </div>
+              <div>
+                <p className="text-sm font-semibold leading-none mb-1">
+                  <span className="text-primary">2 slots</span> open this quarter
+                </p>
+                <p className="text-xs text-muted-foreground">Q2 2026 · Next intake starts Q3</p>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

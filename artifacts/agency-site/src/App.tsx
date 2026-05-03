@@ -11,6 +11,7 @@ import Contact from "@/pages/Contact";
 import ROICalculator from "@/pages/ROICalculator";
 import Compare from "@/pages/Compare";
 import ChatWidget from "@/components/ChatWidget";
+import AnnouncementBar from "@/components/AnnouncementBar";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <AnnouncementBar />
             <Router />
             <ChatWidget />
           </WouterRouter>
