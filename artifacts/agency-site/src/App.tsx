@@ -24,6 +24,7 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import Process from "@/pages/Process";
 import Pricing from "@/pages/Pricing";
+import Careers from "@/pages/Careers";
 import ChatWidget from "@/components/ChatWidget";
 import BackToTop from "@/components/BackToTop";
 import CookieConsent from "@/components/CookieConsent";
@@ -70,6 +71,7 @@ function Router() {
           <Route path="/terms" component={Terms} />
           <Route path="/process" component={Process} />
           <Route path="/pricing" component={Pricing} />
+          <Route path="/careers" component={Careers} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

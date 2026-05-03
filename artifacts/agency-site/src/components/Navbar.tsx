@@ -14,6 +14,7 @@ const primaryLinks = [
 
 const moreLinks = [
   { label: "Pricing", href: "/pricing" },
+  { label: "Careers", href: "/careers" },
   { label: "Our Process", href: "/process" },
   { label: "Availability", href: "/availability" },
   { label: "Before & After", href: "/transformations" },
