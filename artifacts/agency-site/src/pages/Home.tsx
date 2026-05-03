@@ -340,6 +340,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Comparison Teaser */}
+      <section className="py-12 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={stagger}
+          >
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7 rounded-2xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <BarChart3 size={20} className="text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-base mb-1">Forge Studio vs. In-House vs. Freelancer</h3>
+                  <p className="text-sm text-muted-foreground">Side-by-side breakdown of cost, speed, risk, and quality across 19 features.</p>
+                </div>
+              </div>
+              <Link href="/compare">
+                <motion.button
+                  whileHover={{ scale: 1.04, x: 3 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-primary text-primary font-semibold text-sm hover:bg-primary/10 transition-all whitespace-nowrap"
+                  data-testid="button-compare-teaser"
+                >
+                  See Comparison
+                  <ArrowRight size={15} />
+                </motion.button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ROI Calculator Teaser */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
