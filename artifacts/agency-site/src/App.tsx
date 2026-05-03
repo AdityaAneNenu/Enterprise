@@ -29,6 +29,7 @@ import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import CommandPalette from "@/components/CommandPalette";
+import LiveFeed from "@/components/LiveFeed";
 
 const queryClient = new QueryClient();
 
@@ -99,6 +100,7 @@ function App() {
               </div>
               <Router />
               <ChatWidget />
+              <LiveFeed />
               <CustomCursor />
               <ScrollProgressBar />
               <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} />
