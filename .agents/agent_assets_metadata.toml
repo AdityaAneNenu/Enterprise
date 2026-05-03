@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "b7_EwMxfOljqF8auznE1J"
+uri = "file://artifacts/agency-site/src/assets/hero-bg.png"
+type = "image"
+title = "abstract dark sophisticated tech background"
+
+[[generated]]
+id = "6CHHl0BixRN9xt0KlOLE1"
+uri = "file://artifacts/agency-site/src/assets/portfolio-1.png"
+type = "image"
+title = "fintech app dashboard portfolio"
+
+[[generated]]
+id = "D6cQow9DbYOEJ-AD9lvZT"
+uri = "file://artifacts/agency-site/src/assets/portfolio-2.png"
+type = "image"
+title = "ecommerce mobile app portfolio"
+
+[[generated]]
+id = "K6Rdha1QWJYiOvias__TN"
+uri = "file://artifacts/agency-site/src/assets/portfolio-3.png"
+type = "image"
+title = "healthcare web app portfolio"
+
+[[generated]]
+id = "Vqun862EPohBJdzo2yeia"
+uri = "file://artifacts/agency-site/src/assets/portfolio-4.png"
+type = "image"
+title = "saas landing page portfolio"

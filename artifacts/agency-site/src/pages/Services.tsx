@@ -1,0 +1,215 @@
+import { motion } from "framer-motion";
+import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
+
+const services = [
+  {
+    icon: Code2,
+    title: "Web Development",
+    tagline: "Modern, fast, and maintainable",
+    color: "text-blue-500",
+    bg: "bg-blue-500/10",
+    desc: "We build web applications that scale from day one. Our engineering team uses modern frameworks and battle-tested patterns to deliver software you won't need to rewrite in two years.",
+    features: ["React, Next.js, TypeScript", "API design and integration", "Performance optimization", "Accessible, semantic markup", "SEO best practices"],
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Apps",
+    tagline: "Native experiences, cross-platform reach",
+    color: "text-green-500",
+    bg: "bg-green-500/10",
+    desc: "From iOS and Android to React Native and Expo, we build mobile apps that feel at home on every device. We care about performance, gestures, and the small details that make apps delightful.",
+    features: ["iOS & Android native", "React Native / Expo", "Push notifications", "Offline-first architecture", "App Store submissions"],
+  },
+  {
+    icon: Palette,
+    title: "UI/UX Design",
+    tagline: "Design that solves real problems",
+    color: "text-purple-500",
+    bg: "bg-purple-500/10",
+    desc: "Great design is invisible. We create interfaces that guide users naturally toward their goals, backed by research and refined through iteration. Every pixel is intentional.",
+    features: ["User research & interviews", "Wireframing & prototyping", "Design systems", "Usability testing", "Handoff-ready Figma files"],
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & DevOps",
+    tagline: "Infrastructure that lets you sleep",
+    color: "text-primary",
+    bg: "bg-primary/10",
+    desc: "Reliable, observable, and easy to manage. We set up cloud infrastructure, CI/CD pipelines, and monitoring that give you confidence every time you ship.",
+    features: ["AWS, GCP, Vercel, Railway", "CI/CD pipelines", "Docker & containerization", "Monitoring & alerting", "Cost optimization"],
+  },
+  {
+    icon: BarChart3,
+    title: "Data & Analytics",
+    tagline: "From raw data to clear decisions",
+    color: "text-yellow-500",
+    bg: "bg-yellow-500/10",
+    desc: "We design and build data pipelines, custom dashboards, and reporting systems that surface the metrics that matter. No more export-to-spreadsheet workflows.",
+    features: ["Custom dashboards", "ETL pipelines", "PostgreSQL, BigQuery", "Real-time analytics", "Business intelligence integrations"],
+  },
+  {
+    icon: Shield,
+    title: "Security & QA",
+    tagline: "Ship with confidence",
+    color: "text-red-500",
+    bg: "bg-red-500/10",
+    desc: "Bugs in production are expensive. Our QA process — automated testing, code reviews, and security audits — catches issues before they reach your users.",
+    features: ["Automated test suites", "End-to-end testing", "Security audits", "Performance profiling", "Accessibility reviews"],
+  },
+];
+
+const techStack = [
+  "React", "Next.js", "TypeScript", "Node.js", "PostgreSQL",
+  "React Native", "AWS", "Vercel", "Docker", "Figma",
+  "GraphQL", "Tailwind CSS",
+];
+
+export default function Services() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 bg-secondary/30 relative overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={stagger}
+            className="max-w-3xl"
+          >
+            <motion.span variants={fadeUp} className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+              Our Services
+            </motion.span>
+            <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
+              Everything you need to{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-300">
+                ship great software
+              </span>
+            </motion.h1>
+            <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+              We offer end-to-end digital product services — from the first whiteboard sketch to a production system handling millions of users.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services List */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-8">
+            {services.map((s, i) => (
+              <motion.div
+                key={s.title}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-80px" }}
+                variants={fadeUp}
+                className="group p-8 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-xl transition-all duration-300"
+                data-testid={`card-service-${i}`}
+              >
+                <div className="flex flex-col md:flex-row gap-8">
+                  <div className="md:w-1/2">
+                    <div className={`w-12 h-12 rounded-xl ${s.bg} flex items-center justify-center mb-5 ${s.color}`}>
+                      <s.icon size={24} />
+                    </div>
+                    <p className={`text-xs font-semibold uppercase tracking-widest mb-2 ${s.color}`}>{s.tagline}</p>
+                    <h2 className="font-serif text-2xl font-bold mb-4">{s.title}</h2>
+                    <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
+                  </div>
+                  <div className="md:w-1/2">
+                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">What's included</h4>
+                    <ul className="space-y-3">
+                      {s.features.map((f) => (
+                        <li key={f} className="flex items-center gap-3 text-sm">
+                          <CheckCircle2 size={16} className={s.color} />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tech Stack */}
+      <section className="py-20 bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+          >
+            <motion.span variants={fadeUp} className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-4">
+              Technology
+            </motion.span>
+            <motion.h2 variants={fadeUp} className="font-serif text-3xl font-bold mb-10">
+              Tools we trust
+            </motion.h2>
+            <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-3">
+              {techStack.map((tech) => (
+                <motion.span
+                  key={tech}
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  className="px-4 py-2 rounded-xl border border-border bg-card text-sm font-medium hover:border-primary/50 hover:text-primary transition-all cursor-default"
+                  data-testid={`badge-tech-${tech.toLowerCase().replace(".", "")}`}
+                >
+                  {tech}
+                </motion.span>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            <motion.h2 variants={fadeUp} className="font-serif text-4xl font-bold mb-6">
+              Not sure where to start?
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground mb-8">
+              Use our Project Estimator to get a rough scope and pricing, then book a free 30-minute discovery call.
+            </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold"
+                  data-testid="button-get-estimate"
+                >
+                  Get a Free Estimate
+                  <ArrowRight size={16} />
+                </motion.button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

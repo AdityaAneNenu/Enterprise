@@ -1,0 +1,111 @@
+Build a modern, professional digital agency website for a company that provides website and software development services.
+
+This is an MVP (first version), so the focus should be on a premium look, smooth experience, and strong lead generation — not overly complex backend systems.
+
+## Tech Stack
+
+* Frontend: React (Next.js preferred)
+* Styling: Tailwind CSS
+* Animations: Framer Motion
+
+## Core Pages
+
+* Landing Page
+* Services Page
+* Portfolio Page
+* Contact Page
+
+## Key Features to Implement
+
+### 1. Project Estimator (Multi-Step Form)
+
+* Step-by-step form:
+
+  * Project type (Website/App)
+  * Number of pages
+  * Features (login, payment, etc.)
+  * Budget range
+* Display:
+
+  * Estimated cost range
+  * Estimated timeline
+* Final CTA:
+
+  * "Book a Call"
+
+### 2. Meeting Scheduler (Simple Version)
+
+* Calendar UI
+* Select date and time slot
+* Show confirmation message
+* No complex backend required (mock functionality is fine)
+
+### 3. Live Chat Widget
+
+* Floating chat button (bottom-right)
+* Basic predefined responses
+* Collect user email/message
+* Clean and minimal UI
+
+### 4. Stats / Insights Section
+
+* Animated counters:
+
+  * Projects completed
+  * Clients served
+  * Delivery speed
+* Smooth animations using Framer Motion
+
+### 5. Team Section
+
+* Display team members:
+
+  * Name
+  * Role
+  * Short bio
+* Clean card-based layout
+
+### 6. Micro-interactions
+
+* Hover effects on buttons and cards
+* Smooth scrolling animations
+* Section reveal animations
+* Subtle and professional (not flashy)
+
+### 7. Core Website Sections
+
+Landing Page must include:
+
+* Hero section with CTA
+* Services overview
+* Portfolio preview
+* Process section
+* Stats section
+* Team section
+* Contact CTA
+
+### 8. Theme System
+
+* Light mode and Dark mode toggle
+* Persist user preference
+
+### 9. UI/UX Design
+
+* Clean, minimal, modern SaaS-style design
+* Soft shadows and rounded corners
+* Professional color palette
+* Consistent spacing and typography
+
+### 10. Responsiveness
+
+* Fully responsive
+* Mobile-first design
+
+## Output Expectations
+
+* Fully functional website (not just static UI)
+* Clean, reusable component structure
+* Production-ready code quality
+* Smooth animations and premium feel
+
+Avoid overengineering. Focus on polish, user experience, and trust-building.
