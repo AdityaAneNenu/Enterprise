@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, X, ExternalLink, Layers, Zap } from "lucide-react";
@@ -14,7 +14,7 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } }
 interface Tech {
   id: string;
   name: string;
-  logo: string;
+  logo: ReactNode;
   color: string;
   bg: string;
   border: string;
@@ -34,6 +34,26 @@ interface Layer {
   techs: Tech[];
 }
 
+function SI({ slug, hex }: { slug: string; hex: string }) {
+  return (
+    <img
+      src={`https://cdn.simpleicons.org/${slug}/${hex}`}
+      alt=""
+      className="w-5 h-5 object-contain"
+      loading="lazy"
+      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+    />
+  );
+}
+
+function LM({ letter, bg, fg = "#fff" }: { letter: string; bg: string; fg?: string }) {
+  return (
+    <div className="w-5 h-5 rounded flex items-center justify-center text-[8px] font-black leading-none tracking-tight" style={{ background: bg, color: fg }}>
+      {letter}
+    </div>
+  );
+}
+
 const layers: Layer[] = [
   {
     id: "frontend",
@@ -45,7 +65,7 @@ const layers: Layer[] = [
       {
         id: "react",
         name: "React",
-        logo: "⚛️",
+        logo: <SI slug="react" hex="61DAFB" />,
         color: "text-blue-400",
         bg: "bg-blue-500/10",
         border: "border-blue-500/30",
@@ -58,7 +78,7 @@ const layers: Layer[] = [
       {
         id: "typescript",
         name: "TypeScript",
-        logo: "🔷",
+        logo: <SI slug="typescript" hex="3178C6" />,
         color: "text-blue-500",
         bg: "bg-blue-600/10",
         border: "border-blue-600/30",
@@ -71,7 +91,7 @@ const layers: Layer[] = [
       {
         id: "vite",
         name: "Vite",
-        logo: "⚡",
+        logo: <SI slug="vite" hex="646CFF" />,
         color: "text-purple-400",
         bg: "bg-purple-500/10",
         border: "border-purple-500/30",
@@ -84,7 +104,7 @@ const layers: Layer[] = [
       {
         id: "tailwind",
         name: "Tailwind CSS",
-        logo: "🎨",
+        logo: <SI slug="tailwindcss" hex="06B6D4" />,
         color: "text-cyan-400",
         bg: "bg-cyan-500/10",
         border: "border-cyan-500/30",
@@ -97,7 +117,7 @@ const layers: Layer[] = [
       {
         id: "framer",
         name: "Framer Motion",
-        logo: "🎬",
+        logo: <SI slug="framer" hex="ffffff" />,
         color: "text-pink-400",
         bg: "bg-pink-500/10",
         border: "border-pink-500/30",
@@ -110,7 +130,7 @@ const layers: Layer[] = [
       {
         id: "tanstack-query",
         name: "TanStack Query",
-        logo: "🔄",
+        logo: <SI slug="reactquery" hex="FF4154" />,
         color: "text-orange-400",
         bg: "bg-orange-500/10",
         border: "border-orange-500/30",
@@ -132,7 +152,7 @@ const layers: Layer[] = [
       {
         id: "react-native",
         name: "React Native",
-        logo: "📱",
+        logo: <SI slug="react" hex="61DAFB" />,
         color: "text-emerald-400",
         bg: "bg-emerald-500/10",
         border: "border-emerald-500/30",
@@ -145,7 +165,7 @@ const layers: Layer[] = [
       {
         id: "expo",
         name: "Expo",
-        logo: "🚀",
+        logo: <SI slug="expo" hex="ffffff" />,
         color: "text-teal-400",
         bg: "bg-teal-500/10",
         border: "border-teal-500/30",
@@ -167,7 +187,7 @@ const layers: Layer[] = [
       {
         id: "nodejs",
         name: "Node.js",
-        logo: "🟢",
+        logo: <SI slug="nodedotjs" hex="5FA04E" />,
         color: "text-green-400",
         bg: "bg-green-500/10",
         border: "border-green-500/30",
@@ -180,7 +200,7 @@ const layers: Layer[] = [
       {
         id: "python",
         name: "Python",
-        logo: "🐍",
+        logo: <SI slug="python" hex="3776AB" />,
         color: "text-yellow-400",
         bg: "bg-yellow-500/10",
         border: "border-yellow-500/30",
@@ -193,7 +213,7 @@ const layers: Layer[] = [
       {
         id: "express",
         name: "Express",
-        logo: "🚂",
+        logo: <SI slug="express" hex="ffffff" />,
         color: "text-gray-400",
         bg: "bg-gray-500/10",
         border: "border-gray-500/30",
@@ -206,7 +226,7 @@ const layers: Layer[] = [
       {
         id: "graphql",
         name: "GraphQL",
-        logo: "🔗",
+        logo: <SI slug="graphql" hex="E10098" />,
         color: "text-pink-400",
         bg: "bg-pink-500/10",
         border: "border-pink-500/30",
@@ -228,7 +248,7 @@ const layers: Layer[] = [
       {
         id: "postgres",
         name: "PostgreSQL",
-        logo: "🐘",
+        logo: <SI slug="postgresql" hex="4169E1" />,
         color: "text-blue-400",
         bg: "bg-blue-500/10",
         border: "border-blue-500/30",
@@ -241,7 +261,7 @@ const layers: Layer[] = [
       {
         id: "redis",
         name: "Redis",
-        logo: "🔴",
+        logo: <SI slug="redis" hex="FF4438" />,
         color: "text-red-400",
         bg: "bg-red-500/10",
         border: "border-red-500/30",
@@ -254,7 +274,7 @@ const layers: Layer[] = [
       {
         id: "drizzle",
         name: "Drizzle ORM",
-        logo: "💧",
+        logo: <LM letter="DZ" bg="#C5F74F" fg="#000" />,
         color: "text-cyan-400",
         bg: "bg-cyan-500/10",
         border: "border-cyan-500/30",
@@ -267,7 +287,7 @@ const layers: Layer[] = [
       {
         id: "pinecone",
         name: "Pinecone",
-        logo: "🌲",
+        logo: <LM letter="PC" bg="#1B1F2E" fg="#7CF5C9" />,
         color: "text-green-400",
         bg: "bg-green-500/10",
         border: "border-green-500/30",
@@ -289,7 +309,7 @@ const layers: Layer[] = [
       {
         id: "openai",
         name: "OpenAI",
-        logo: "🧠",
+        logo: <LM letter="AI" bg="#10A37F" fg="#fff" />,
         color: "text-green-300",
         bg: "bg-green-500/10",
         border: "border-green-500/30",
@@ -302,7 +322,7 @@ const layers: Layer[] = [
       {
         id: "anthropic",
         name: "Anthropic",
-        logo: "🔮",
+        logo: <SI slug="anthropic" hex="D4A27F" />,
         color: "text-orange-300",
         bg: "bg-orange-500/10",
         border: "border-orange-500/30",
@@ -315,7 +335,7 @@ const layers: Layer[] = [
       {
         id: "langchain",
         name: "LangChain",
-        logo: "⛓️",
+        logo: <LM letter="LC" bg="#1C3C3C" fg="#6FCF97" />,
         color: "text-yellow-400",
         bg: "bg-yellow-500/10",
         border: "border-yellow-500/30",
@@ -337,7 +357,7 @@ const layers: Layer[] = [
       {
         id: "aws",
         name: "AWS",
-        logo: "☁️",
+        logo: <LM letter="AWS" bg="#232F3E" fg="#FF9900" />,
         color: "text-orange-400",
         bg: "bg-orange-500/10",
         border: "border-orange-500/30",
@@ -350,7 +370,7 @@ const layers: Layer[] = [
       {
         id: "vercel",
         name: "Vercel",
-        logo: "▲",
+        logo: <SI slug="vercel" hex="ffffff" />,
         color: "text-white",
         bg: "bg-white/10",
         border: "border-white/20",
@@ -363,7 +383,7 @@ const layers: Layer[] = [
       {
         id: "docker",
         name: "Docker",
-        logo: "🐳",
+        logo: <SI slug="docker" hex="2496ED" />,
         color: "text-blue-400",
         bg: "bg-blue-500/10",
         border: "border-blue-500/30",
@@ -376,7 +396,7 @@ const layers: Layer[] = [
       {
         id: "github-actions",
         name: "GitHub Actions",
-        logo: "⚙️",
+        logo: <SI slug="githubactions" hex="2088FF" />,
         color: "text-gray-300",
         bg: "bg-gray-500/10",
         border: "border-gray-500/30",
@@ -389,7 +409,7 @@ const layers: Layer[] = [
       {
         id: "terraform",
         name: "Terraform",
-        logo: "🏗️",
+        logo: <SI slug="terraform" hex="7B42BC" />,
         color: "text-violet-400",
         bg: "bg-violet-500/10",
         border: "border-violet-500/30",
@@ -425,9 +445,9 @@ function TechCard({ tech, isActive, onClick }: { tech: Tech; isActive: boolean; 
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
         />
       )}
-      <span className="text-2xl leading-none" role="img" aria-label={tech.name}>
+      <div className="w-6 h-6 flex items-center justify-center" role="img" aria-label={tech.name}>
         {tech.logo}
-      </span>
+      </div>
       <span className={`text-xs font-semibold leading-tight ${isActive ? tech.color : "text-muted-foreground"}`}>
         {tech.name}
       </span>
@@ -454,8 +474,8 @@ function DetailPanel({ tech, onClose }: { tech: Tech; onClose: () => void }) {
       {/* Header */}
       <div className="flex items-start justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
-          <div className={`w-11 h-11 rounded-xl ${tech.bg} border ${tech.border} flex items-center justify-center text-xl`}>
-            {tech.logo}
+          <div className={`w-11 h-11 rounded-xl ${tech.bg} border ${tech.border} flex items-center justify-center`}>
+            <div className="w-6 h-6 flex items-center justify-center">{tech.logo}</div>
           </div>
           <div>
             <h3 className={`font-serif font-bold text-lg leading-tight ${tech.color}`}>{tech.name}</h3>
@@ -656,7 +676,7 @@ export default function TechStack() {
                         onClick={() => toggle(tech)}
                         className="px-2.5 py-1 rounded-lg bg-secondary border border-border text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all"
                       >
-                        {tech.logo} {tech.name}
+                        <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 inline-flex items-center justify-center flex-shrink-0">{tech.logo}</span>{tech.name}</span>
                       </button>
                     ))}
                   </div>
