@@ -3,7 +3,8 @@ import { Code2, Smartphone, Palette, Cloud, BarChart3, Shield, CheckCircle2, Arr
 import { Link } from "wouter";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
-import Seo, { makeBreadcrumb, makeServiceSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb, makeServiceSchema } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },

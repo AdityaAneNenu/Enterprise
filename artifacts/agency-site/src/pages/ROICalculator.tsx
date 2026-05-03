@@ -7,7 +7,8 @@ import {
   CheckCircle2, AlertCircle
 } from "lucide-react";
 import Footer from "@/components/Footer";
-import Seo, { makeBreadcrumb } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },

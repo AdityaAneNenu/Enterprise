@@ -4,7 +4,8 @@ import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Clock, ChevronRight, Minus } from "lucide-react";
 import Footer from "@/components/Footer";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import Seo, { makeBreadcrumb } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },

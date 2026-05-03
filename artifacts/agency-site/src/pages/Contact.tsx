@@ -6,7 +6,8 @@ import { z } from "zod";
 import { CheckCircle2, ArrowRight, ArrowLeft, Calendar, Clock, Mail, Phone, MapPin } from "lucide-react";
 import Footer from "@/components/Footer";
 import VisitorCounter from "@/components/VisitorCounter";
-import Seo, { makeBreadcrumb } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },

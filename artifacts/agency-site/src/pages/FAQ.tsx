@@ -6,7 +6,8 @@ import {
   DollarSign, Clock, Code2, Shield, Wrench, Users
 } from "lucide-react";
 import Footer from "@/components/Footer";
-import Seo, { makeBreadcrumb, makeFaqSchema } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb, makeFaqSchema } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },

@@ -7,7 +7,8 @@ import {
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import { articles, getReadTime, getRelatedArticles } from "@/data/articles";
-import Seo, { makeBreadcrumb, makeBlogPosting } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb, makeBlogPosting } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },

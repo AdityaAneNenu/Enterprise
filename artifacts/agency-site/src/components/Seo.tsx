@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "Forge Studio";
 const BASE_URL = "https://forgestudio.io";
+const OG_API = `${BASE_URL}/api/og`;
 const DEFAULT_IMAGE = `${BASE_URL}/opengraph.jpg`;
 const DEFAULT_DESCRIPTION =
   "Forge Studio is a senior engineering and design team that builds web apps, mobile apps, and SaaS products for ambitious companies. Fixed-fee engagements, no black boxes, Bengaluru, India.";
@@ -67,13 +68,17 @@ export default function Seo({
   description = DEFAULT_DESCRIPTION,
   path = "",
   type = "website",
-  image = DEFAULT_IMAGE,
+  image,
   noindex = false,
   jsonLd,
 }: SeoProps) {
   const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
   const canonicalUrl = `${BASE_URL}${path}`;
-  const ogImage = image.startsWith("http") ? image : `${BASE_URL}${image}`;
+
+  // Use the dynamic OG image API when no explicit image is provided
+  const ogImage = image
+    ? image.startsWith("http") ? image : `${BASE_URL}${image}`
+    : `${OG_API}?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description ?? DEFAULT_DESCRIPTION)}`;
 
   const schemas: object[] = [ORG_SCHEMA, WEBSITE_SCHEMA];
   if (jsonLd) {
@@ -116,80 +121,3 @@ export default function Seo({
   );
 }
 
-/* ─── Helpers for callers to build their own JSON-LD ─────────────────────── */
-
-export function makeBreadcrumb(
-  items: { name: string; href: string }[]
-): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-      ...items.map((it, idx) => ({
-        "@type": "ListItem",
-        position: idx + 2,
-        name: it.name,
-        item: `${BASE_URL}${it.href}`,
-      })),
-    ],
-  };
-}
-
-export function makeFaqSchema(items: { q: string; a: string }[]): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-}
-
-export function makeBlogPosting(article: {
-  title: string;
-  excerpt: string;
-  slug: string;
-  publishedAt: string;
-  author: { name: string };
-}): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: article.title,
-    description: article.excerpt,
-    url: `${BASE_URL}/blog/${article.slug}`,
-    datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
-    author: {
-      "@type": "Person",
-      name: article.author.name,
-      worksFor: { "@id": `${BASE_URL}/#organization` },
-    },
-    publisher: { "@id": `${BASE_URL}/#organization` },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE_URL}/blog/${article.slug}` },
-    image: DEFAULT_IMAGE,
-  };
-}
-
-export function makeServiceSchema(services: { name: string; description: string }[]): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Services offered by Forge Studio",
-    itemListElement: services.map((s, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Service",
-        name: s.name,
-        description: s.description,
-        provider: { "@id": `${BASE_URL}/#organization` },
-        areaServed: "Worldwide",
-        serviceType: s.name,
-      },
-    })),
-  };
-}

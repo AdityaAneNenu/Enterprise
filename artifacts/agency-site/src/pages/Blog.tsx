@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import Footer from "@/components/Footer";
 import { articles, getReadTime } from "@/data/articles";
-import Seo, { makeBreadcrumb } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },

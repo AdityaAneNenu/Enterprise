@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { FileText, ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
-import Seo, { makeBreadcrumb } from "@/components/Seo";
+import Seo from "@/components/Seo";
+import { makeBreadcrumb } from "@/lib/seo-helpers";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },

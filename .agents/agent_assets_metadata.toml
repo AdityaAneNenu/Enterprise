@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "b7_EwMxfOljqF8auznE1J"
@@ -30,3 +29,15 @@ id = "Vqun862EPohBJdzo2yeia"
 uri = "file://artifacts/agency-site/src/assets/portfolio-4.png"
 type = "image"
 title = "saas landing page portfolio"
+
+[[outputs]]
+id = "eX-ONt3rL1HJm3jInseyX"
+uri = "file://artifacts/agency-site/public/og_preview_home.jpg"
+type = "image"
+title = "OG Card — Home page (forgestudio.io)"
+
+[[outputs]]
+id = "1Cv_HYnEzwjiN6xmV61cU"
+uri = "file://artifacts/agency-site/public/og_preview_blog.jpg"
+type = "image"
+title = "OG Card — Blog article"
