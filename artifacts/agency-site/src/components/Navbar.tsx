@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
   { label: "ROI Calculator", href: "/roi-calculator" },
   { label: "Compare", href: "/compare" },
   { label: "Contact", href: "/contact" },

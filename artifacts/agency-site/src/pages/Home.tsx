@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3, Shield, Star } from "lucide-react";
+import { ArrowRight, ChevronRight, Code2, Smartphone, Palette, Cloud, BarChart3, Shield, Star, HelpCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -430,6 +430,30 @@ export default function Home() {
                   data-testid="button-compare-teaser"
                 >
                   See Comparison
+                  <ArrowRight size={15} />
+                </motion.button>
+              </Link>
+            </motion.div>
+
+            {/* FAQ teaser */}
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-7 rounded-2xl bg-card border border-border">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                  <HelpCircle size={20} className="text-purple-500" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-base mb-1">Frequently asked questions</h3>
+                  <p className="text-sm text-muted-foreground">Pricing, process, IP ownership, timelines — 28 honest answers before you even reach out.</p>
+                </div>
+              </div>
+              <Link href="/faq">
+                <motion.button
+                  whileHover={{ scale: 1.04, x: 3 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-muted-foreground font-semibold text-sm hover:border-primary hover:text-primary transition-all whitespace-nowrap"
+                  data-testid="button-faq-teaser"
+                >
+                  Browse FAQ
                   <ArrowRight size={15} />
                 </motion.button>
               </Link>
