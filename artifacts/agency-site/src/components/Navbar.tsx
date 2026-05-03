@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Menu, X, ChevronDown } from "lucide-react";
@@ -42,6 +42,7 @@ export default function Navbar() {
     setMoreOpen(false);
   }, [location]);
 
+  // Close More dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
@@ -51,6 +52,29 @@ export default function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Close menus on Escape key
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setMenuOpen(false);
+      setMoreOpen(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [handleKeyDown]);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
@@ -192,17 +216,17 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl overflow-hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="md:hidden border-t border-border bg-background backdrop-blur-xl"
           >
-            <div className="px-4 py-4 flex flex-col gap-1">
+            <div className="px-4 py-4 flex flex-col gap-1 max-h-[calc(100vh-104px)] overflow-y-auto">
               {allLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span
-                    className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                    className={`flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                       location === link.href
                         ? "text-primary bg-primary/10"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -212,13 +236,33 @@ export default function Navbar() {
                   </span>
                 </Link>
               ))}
-              <Link href="/contact">
-                <button className="w-full mt-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold">
-                  Get a Quote
-                </button>
-              </Link>
+              <div className="pt-2 border-t border-border mt-1">
+                <Link href="/contact">
+                  <button
+                    className="w-full px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Get a Quote
+                  </button>
+                </Link>
+              </div>
             </div>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Full-screen backdrop — closes menu when tapped outside */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[-1] bg-black/60 md:hidden"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
         )}
       </AnimatePresence>
     </motion.header>
